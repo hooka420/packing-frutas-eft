@@ -14,7 +14,8 @@ public abstract class LoteFruta {
     private String tipo_fruta;
     private double kilo;
     private double precio;
-
+    private int id_bodegas;
+    
     public LoteFruta() {
     }
 
@@ -56,7 +57,15 @@ public abstract class LoteFruta {
     public void setPrecio(double precio) {
         this.precio = precio;
     }
+    
+    public int getId_bodegas() {
+        return id_bodegas;
+    }
 
+    public void setId_bodegas(int id_bodegas) {
+        this.id_bodegas = id_bodegas;
+    }
+    
     @Override
     public String toString() {
         return "LoteFruta{" + "id_lote=" + id_lote + ", tipo_fruta=" + tipo_fruta + ", kilo=" + kilo + ", precio=" + precio + '}';

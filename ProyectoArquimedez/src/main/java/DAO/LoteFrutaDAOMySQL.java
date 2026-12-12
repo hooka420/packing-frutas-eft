@@ -8,6 +8,131 @@ package DAO;
  *
  * @author Gamer
  */
-public class LoteFrutaDAOMySQL {
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import model.FrutaEmbalada;
+import model.FrutaFresca;
+import model.LoteFruta;
+
+public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
+
     
+    public void insertar(LoteFruta lote) throws PersistenciaException {
+        String sql = "INSERT INTO lotes_fruta (tipo_fruta, kilos, precio, categoria, podrida, costo_cajas, id_bodegas) "
+                   + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection con = Conexion.conectar();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, lote.getTipo_fruta());
+            ps.setDouble(2, lote.getKilo());
+            ps.setDouble(3, lote.getPrecio());
+            ps.setString(4, lote.getCategoria());
+
+            if (lote instanceof FrutaFresca fresca) {
+                ps.setBoolean(5, fresca.isPodrida());
+                ps.setDouble(6, 0.0);
+            } else if (lote instanceof FrutaEmbalada embalada) {
+                ps.setBoolean(5, false);
+                ps.setDouble(6, embalada.getCantidad_cajas() * embalada.getValorcaja());
+            } else {
+                ps.setBoolean(5, false);
+                ps.setDouble(6, 0.0);
+            }
+
+            ps.setInt(7, lote.getId_bodegas());
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al guardar el lote en la base de datos.", e);
+        }
+    }
+
+    public ArrayList<LoteFruta> listar() throws PersistenciaException {
+        ArrayList<LoteFruta> lotes = new ArrayList<>();
+        String sql = "SELECT id_lote, tipo_fruta, kilos, precio, categoria, podrida, costo_cajas, id_bodegas "
+                   + "FROM lotes_fruta ORDER BY id_lote DESC";
+
+        try (Connection con = Conexion.conectar();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                String categoria = rs.getString("categoria");
+                LoteFruta lote;
+
+                if ("Embalada".equalsIgnoreCase(categoria)) {
+                    FrutaEmbalada embalada = new FrutaEmbalada();
+                    double costoCajas = rs.getDouble("costo_cajas");
+                    int cajas = (int) (costoCajas / embalada.getValorcaja());
+                    embalada.setCantidad_cajas(cajas);
+                    lote = embalada;
+                } else {
+                    FrutaFresca fresca = new FrutaFresca();
+                    fresca.setPodrida(rs.getBoolean("podrida"));
+                    lote = fresca;
+                }
+
+                lote.setId_lote(rs.getInt("id_lote"));
+                lote.setTipo_fruta(rs.getString("tipo_fruta"));
+                lote.setKilo(rs.getDouble("kilos"));
+                lote.setPrecio(rs.getDouble("precio"));
+                lote.setId_bodegas(rs.getInt("id_bodegas"));
+                lotes.add(lote);
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al obtener la lista de lotes.", e);
+        }
+        return lotes;
+    }
+
+    public void actualizar(LoteFruta lote) throws PersistenciaException {
+        String sql = "UPDATE lotes_fruta SET tipo_fruta=?, kilos=?, precio=?, categoria=?, "
+                   + "podrida=?, costo_cajas=?, id_bodegas=? WHERE id_lote=?";
+
+        try (Connection con = Conexion.conectar();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, lote.getTipo_fruta());
+            ps.setDouble(2, lote.getKilo());
+            ps.setDouble(3, lote.getPrecio());
+            ps.setString(4, lote.getCategoria());
+
+            if (lote instanceof FrutaFresca fresca) {
+                ps.setBoolean(5, fresca.isPodrida());
+                ps.setDouble(6, 0.0);
+            } else if (lote instanceof FrutaEmbalada embalada) {
+                ps.setBoolean(5, false);
+                ps.setDouble(6, embalada.getCantidad_cajas() * embalada.getValorcaja());
+            } else {
+                ps.setBoolean(5, false);
+                ps.setDouble(6, 0.0);
+            }
+
+            ps.setInt(7, lote.getId_bodegas());
+            ps.setInt(8, lote.getId_lote());
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al actualizar el lote.", e);
+        }
+    }
+
+    public void eliminar(int idLote) throws PersistenciaException {
+        String sql = "DELETE FROM lotes_fruta WHERE id_lote = ?";
+
+        try (Connection con = Conexion.conectar();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, idLote);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al eliminar el lote.", e);
+        }
+    }
 }
