@@ -4,6 +4,9 @@
  */
 package view;
 
+
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Gamer
@@ -38,14 +41,14 @@ public class InterfazFrutas extends javax.swing.JFrame {
         precio = new javax.swing.JTextField();
         kilos = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
-        jLabel5 = new javax.swing.JLabel();
+        msjeF = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         idlote = new javax.swing.JTextField();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
-        jRadioButton1 = new javax.swing.JRadioButton();
+        frutapodrida = new javax.swing.JRadioButton();
         jScrollPane3 = new javax.swing.JScrollPane();
-        jTable3 = new javax.swing.JTable();
+        tabla_frutas = new javax.swing.JTable();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -64,28 +67,35 @@ public class InterfazFrutas extends javax.swing.JFrame {
 
         jButton1.setText("Buscar Fruta");
 
-        jLabel5.setText("Resultado: ");
+        msjeF.setText("Resultado: ");
 
         jLabel6.setText("ID Lote");
 
         jButton2.setText("Agregar Fruta ");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jButton3.setText("Eliminar Fruta");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
-        jRadioButton1.setText("Fruta Dañada?");
+        frutapodrida.setText("Fruta Dañada?");
 
-        jTable3.setModel(new javax.swing.table.DefaultTableModel(
+        tabla_frutas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "ID Lote", "Nombre", "Precio", "Kilos", "Podrida?"
             }
-        ));
-        jScrollPane3.setViewportView(jTable3);
+        ) {
+            Class[] types = new Class [] {
+                java.lang.Integer.class, java.lang.String.class, java.lang.Double.class, java.lang.Double.class, java.lang.Boolean.class
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+        });
+        jScrollPane3.setViewportView(tabla_frutas);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -98,7 +108,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(92, 1110, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 120, Short.MAX_VALUE)
@@ -113,24 +123,24 @@ public class InterfazFrutas extends javax.swing.JFrame {
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addComponent(kilos, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(33, 33, 33)
-                                        .addComponent(jRadioButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                        .addComponent(frutapodrida, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))))
                             .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel5)
                             .addComponent(jButton3)
                             .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(idlote, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(49, 49, 49)
+                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(msjeF, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(18, 18, 18)
                         .addComponent(jScrollPane3)
-                        .addGap(62, 62, 62))))
+                        .addGap(93, 93, 93))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(17, 17, 17)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(5, 5, 5)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel2)
@@ -143,11 +153,11 @@ public class InterfazFrutas extends javax.swing.JFrame {
                                 .addComponent(precio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                 .addComponent(kilos)
-                                .addComponent(jRadioButton1)))
+                                .addComponent(frutapodrida)))
                         .addGap(29, 29, 29)
                         .addComponent(jButton2)
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel5)
+                        .addComponent(msjeF)
                         .addGap(111, 111, 111)
                         .addComponent(jButton3)
                         .addGap(65, 65, 65)
@@ -157,9 +167,9 @@ public class InterfazFrutas extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(jButton1))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(57, 57, 57)
+                        .addGap(18, 18, 18)
                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 579, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(0, 161, Short.MAX_VALUE))
+                .addGap(0, 158, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Frutas", jPanel1);
@@ -238,6 +248,72 @@ public class InterfazFrutas extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+        String nom = nombre.getText();
+        String pre = precio.getText();
+        String kilo = kilos.getText();
+        
+        if(nom.isEmpty() || pre.isEmpty() || kilo.isEmpty()){
+            msjeF.setText("El Nombre, Precio o Kilos no pueden estar vacios");
+            return;
+        } 
+        
+        
+            double prec = Double.parseDouble(pre);
+            double k = Double.parseDouble(kilo);
+            boolean daniada = frutapodrida.isSelected(); // true si está marcado
+
+         if(prec <= 0 || k <= 0){
+             msjeF.setText("Precio o Kilo deben ser mayor que 0!!");
+             return;
+         }   
+            
+            DefaultTableModel modelo = (DefaultTableModel) tabla_frutas.getModel();
+
+            int id = 1; // si la tabla está vacía
+            int filas = modelo.getRowCount();
+
+            if (filas > 0) {
+                id = (Integer) modelo.getValueAt(filas - 1, 0) + 1;
+            }
+
+            modelo.addRow(new Object[]{id, nom, prec, k, daniada});
+    
+       
+    
+
+
+        
+        
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+        
+        String id = idlote.getText().trim();
+
+    if (id.isEmpty()) {
+        msjeF.setText("Escribe el ID de la fruta a eliminar");
+        return;
+    }
+
+    DefaultTableModel modelo = (DefaultTableModel) tabla_frutas.getModel();
+
+    // recorre las filas buscando el ID
+    for (int i = 0; i < modelo.getRowCount(); i++) {
+        if (String.valueOf(modelo.getValueAt(i, 0)).equals(id)) {
+            modelo.removeRow(i);
+            idlote.setText("");
+            msjeF.setText("Fruta eliminada");
+            return;
+        }
+    }
+
+    msjeF.setText("No existe una fruta con ese ID");
+
+    }//GEN-LAST:event_jButton3ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -264,6 +340,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JRadioButton frutapodrida;
     private javax.swing.JTextField idlote;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
@@ -272,20 +349,19 @@ public class InterfazFrutas extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JRadioButton jRadioButton1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTable jTable2;
-    private javax.swing.JTable jTable3;
     private javax.swing.JTextField kilos;
+    private javax.swing.JLabel msjeF;
     private javax.swing.JTextField nombre;
     private javax.swing.JTextField precio;
+    private javax.swing.JTable tabla_frutas;
     // End of variables declaration//GEN-END:variables
 }
