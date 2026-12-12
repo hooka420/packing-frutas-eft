@@ -15,7 +15,8 @@ import model.Bodega;
  *
  * @author Gamer
  */
-public class BodegaDAOMySQL {
+public class BodegaDAOMySQL implements BodegaDAO {
+   
     public void insertar(Bodega bodega) throws PersistenciaException {
         String sql = "INSERT INTO bodegas (nombre) VALUES (?)";
         try (Connection con = Conexion.conectar();
