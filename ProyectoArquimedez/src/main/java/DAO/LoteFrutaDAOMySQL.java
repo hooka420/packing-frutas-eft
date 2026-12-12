@@ -32,14 +32,13 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
             ps.setDouble(3, lote.getPrecio());
             ps.setString(4, lote.getCategoria());
 
-            if (lote instanceof FrutaFresca fresca) {
-                ps.setBoolean(5, fresca.isPodrida());
-                ps.setDouble(6, 0.0);
-            } else if (lote instanceof FrutaEmbalada embalada) {
+            if (lote.getCategoria().equals("Embalada")) {
+                FrutaEmbalada embalada = (FrutaEmbalada) lote;
                 ps.setBoolean(5, false);
                 ps.setDouble(6, embalada.getCantidad_cajas() * embalada.getValorcaja());
             } else {
-                ps.setBoolean(5, false);
+                FrutaFresca fresca = (FrutaFresca) lote;
+                ps.setBoolean(5, fresca.isPodrida());
                 ps.setDouble(6, 0.0);
             }
 
@@ -64,7 +63,7 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
                 String categoria = rs.getString("categoria");
                 LoteFruta lote;
 
-                if ("Embalada".equalsIgnoreCase(categoria)) {
+                if (categoria.equals("Embalada")) {
                     FrutaEmbalada embalada = new FrutaEmbalada();
                     double costoCajas = rs.getDouble("costo_cajas");
                     int cajas = (int) (costoCajas / embalada.getValorcaja());
@@ -102,14 +101,13 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
             ps.setDouble(3, lote.getPrecio());
             ps.setString(4, lote.getCategoria());
 
-            if (lote instanceof FrutaFresca fresca) {
-                ps.setBoolean(5, fresca.isPodrida());
-                ps.setDouble(6, 0.0);
-            } else if (lote instanceof FrutaEmbalada embalada) {
+            if (lote.getCategoria().equals("Embalada")) {
+                FrutaEmbalada embalada = (FrutaEmbalada) lote;
                 ps.setBoolean(5, false);
                 ps.setDouble(6, embalada.getCantidad_cajas() * embalada.getValorcaja());
             } else {
-                ps.setBoolean(5, false);
+                FrutaFresca fresca = (FrutaFresca) lote;
+                ps.setBoolean(5, fresca.isPodrida());
                 ps.setDouble(6, 0.0);
             }
 
