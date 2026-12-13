@@ -79,4 +79,27 @@ public class LoteFrutaController {
             return new ArrayList<>();
         }
     }
+
+    public boolean estaPodrida(LoteFruta lote) {
+    if (lote.getCategoria().equals("Fresca")) {
+        return ((FrutaFresca) lote).isPodrida();
+    }
+    return false;
+    }
+    
+    public void actualizarLoteFresca(int id, String tipoFruta, double kilos, double precio, boolean podrida, int idBodega) {
+    try {
+        FrutaFresca f = new FrutaFresca();
+        f.setId_lote(id);
+        f.setTipo_fruta(tipoFruta);
+        f.setKilo(kilos);
+        f.setPrecio(precio);
+        f.setPodrida(podrida);
+        f.setId_bodegas(idBodega);
+        loteDAO.actualizar(f);
+        JOptionPane.showMessageDialog(null, "Lote actualizado.");
+    } catch (PersistenciaException e) {
+        JOptionPane.showMessageDialog(null, "Error al actualizar: " + e.getMessage());
+    }
+}
 }
