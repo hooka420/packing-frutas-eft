@@ -15,7 +15,7 @@ import java.sql.SQLException;
 
 public class Conexion {
     // Ajusta 'mi_base_datos', el usuario y la contraseña según tu servidor local
-    private static final String URL = "jdbc:mysql://localhost:3306/ntello1?serverTimezone=UTC";
+    private static final String URL = "jdbc:mysql://localhost:3306/bddarki?serverTimezone=UTC";
     private static final String USER = "root";
     private static final String PASSWORD = "";
 
