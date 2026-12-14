@@ -46,7 +46,7 @@ public class FrutaFresca extends LoteFruta implements Descuento{
     @Override
     public double calcularDesc() {
         if (podrida) {
-            return super.calcularValorTotal() * 0.30;
+            return super.calcularValorTotal() * 0.70;   // descuenta 70%
         }
         return 0;
     }

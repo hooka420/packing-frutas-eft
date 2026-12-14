@@ -81,19 +81,22 @@ public class LoteFrutaController {
 
    
     
-    public void actualizarLoteFresca(int id, String tipoFruta, double kilos, double precio) {
-     try {
-         FrutaFresca f = new FrutaFresca();
-         f.setId_lote(id);
-         f.setTipo_fruta(tipoFruta);
-         f.setKilo(kilos);
-         f.setPrecio(precio);
-         loteDAO.actualizar(f);
-         JOptionPane.showMessageDialog(null, "Lote actualizado.");
-      } catch (PersistenciaException e) {
-            JOptionPane.showMessageDialog(null, "Error al actualizar: " + e.getMessage());
-      }
+   public void actualizarLoteFresca(int id, String tipoFruta, double kilos, double precio, boolean podrida, int idBodega) {
+    try {
+        FrutaFresca f = new FrutaFresca();
+        f.setId_lote(id);
+        f.setTipo_fruta(tipoFruta);
+        f.setKilo(kilos);
+        f.setPrecio(precio);
+        f.setPodrida(podrida);
+        f.setId_bodegas(idBodega);
+        loteDAO.actualizar(f);
+        JOptionPane.showMessageDialog(null, "Lote actualizado.");
+    } catch (PersistenciaException e) {
+        JOptionPane.showMessageDialog(null, "Error al actualizar: " + e.getMessage());
     }
+
+   }
     
     public void actualizarLoteEmbalada(int id, String tipoFruta, double kilos, double precio, int cantidadCajas, double valorCaja, int idBodega) {
         try {
@@ -115,4 +118,19 @@ public class LoteFrutaController {
             JOptionPane.showMessageDialog(null, "Error al actualizar: " + ex.getMessage());
         }
     }
+    public String buscarLote(int id) {
+    try {
+        return loteDAO.buscarPorId(id);
+    }catch (PersistenciaException e) {
+        return e.getMessage();
+        }
+    }
+    
+    public String nombreBodega(int id) {
+    try {
+        return loteDAO.nombreBodega(id);
+    } catch (PersistenciaException e) {
+        return "Error";
+    }
+}
 }

@@ -61,9 +61,8 @@ public class FrutaEmbalada extends LoteFruta{
 
     @Override
     public double calcularValorTotal() {
-        return super.calcularValorTotal() + (cantidad_cajas * valorcaja);
-    }
-
+        return cantidad_cajas * valorcaja;
+}       
     @Override
     public String toString() {
         return super.toString() + "FrutaEmbalada{" + "cantidad_cajas=" + cantidad_cajas + ", valorcaja=" + valorcaja + '}';
