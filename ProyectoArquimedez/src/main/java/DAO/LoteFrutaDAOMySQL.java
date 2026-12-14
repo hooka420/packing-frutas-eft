@@ -20,6 +20,7 @@ import model.LoteFruta;
 public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
 
     
+    @Override
     public void insertar(LoteFruta lote) throws PersistenciaException {
         String sql = "INSERT INTO lotes_fruta (tipo_fruta, kilos, precio, categoria, podrida, costo_cajas, id_bodegas) "
                    + "VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -50,6 +51,7 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
         }
     }
 
+    @Override
     public ArrayList<LoteFruta> listar() throws PersistenciaException {
         ArrayList<LoteFruta> lotes = new ArrayList<>();
         String sql = "SELECT id_lote, tipo_fruta, kilos, precio, categoria, podrida, costo_cajas, id_bodegas "
@@ -64,10 +66,8 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
                 LoteFruta lote;
 
                 if (categoria.equals("Embalada")) {
-                    FrutaEmbalada embalada = new FrutaEmbalada();
                     double costoCajas = rs.getDouble("costo_cajas");
-                    int cajas = (int) (costoCajas / embalada.getValorcaja());
-                    embalada.setCantidad_cajas(cajas);
+                    FrutaEmbalada embalada = new FrutaEmbalada(1, costoCajas);
                     lote = embalada;
                 } else {
                     FrutaFresca fresca = new FrutaFresca();
@@ -89,37 +89,28 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
         return lotes;
     }
 
-    public void actualizar(LoteFruta lote) throws PersistenciaException {
-        String sql = "UPDATE lotes_fruta SET tipo_fruta=?, kilos=?, precio=?, categoria=?, "
-                   + "podrida=?, costo_cajas=?, id_bodegas=? WHERE id_lote=?";
+    @Override
+    public void actualizar(LoteFruta f) throws PersistenciaException {
+        String sql = "UPDATE lote_fruta SET tipo_fruta = ?, kilo = ?, precio = ? WHERE id_lote = ?";
 
-        try (Connection con = Conexion.conectar();
+        try (Connection con = Conexion.conectar(); // usa tu método de conexión actual
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setString(1, lote.getTipo_fruta());
-            ps.setDouble(2, lote.getKilo());
-            ps.setDouble(3, lote.getPrecio());
-            ps.setString(4, lote.getCategoria());
+            ps.setString(1, f.getTipo_fruta());
+            ps.setDouble(2, f.getKilo());
+            ps.setDouble(3, f.getPrecio());
+            ps.setInt(4, f.getId_lote());
 
-            if (lote.getCategoria().equals("Embalada")) {
-                FrutaEmbalada embalada = (FrutaEmbalada) lote;
-                ps.setBoolean(5, false);
-                ps.setDouble(6, embalada.getCantidad_cajas() * embalada.getValorcaja());
-            } else {
-                FrutaFresca fresca = (FrutaFresca) lote;
-                ps.setBoolean(5, fresca.isPodrida());
-                ps.setDouble(6, 0.0);
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No se encontró ningún lote con el ID " + f.getId_lote());
             }
-
-            ps.setInt(7, lote.getId_bodegas());
-            ps.setInt(8, lote.getId_lote());
-            ps.executeUpdate();
-
         } catch (SQLException e) {
-            throw new PersistenciaException("Error al actualizar el lote.", e);
+            throw new PersistenciaException("Error en BD al actualizar lote: " + e.getMessage());
         }
     }
 
+    @Override
     public void eliminar(int idLote) throws PersistenciaException {
         String sql = "DELETE FROM lotes_fruta WHERE id_lote = ?";
 

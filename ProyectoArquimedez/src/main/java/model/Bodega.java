@@ -36,11 +36,12 @@ public class Bodega {
         this.nombre = nombre;
     }
 
+    
     @Override
     public String toString() {
-        return "Bodega{" + "id_bodegas=" + id_bodegas + ", nombre=" + nombre + '}';
+        return nombre;
     }
     
-    
+   
     
 }

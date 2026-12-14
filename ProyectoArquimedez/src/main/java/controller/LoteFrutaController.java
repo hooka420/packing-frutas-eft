@@ -37,18 +37,17 @@ public class LoteFrutaController {
         }
     }
 
-    public void guardarLoteEmbalada(String tipoFruta, double kilos, double precio, int cantidadCajas, int idBodega) {
+    public void guardarLoteEmbalada(String tipoFruta, double kilos, double precio, int cantidadCajas, double valorCaja, int idBodega) {
         try {
             if (tipoFruta == null || tipoFruta.trim().isEmpty()) {
                 JOptionPane.showMessageDialog(null, "Ingrese el tipo de fruta.");
-            } else if (kilos <= 0 || precio <= 0 || cantidadCajas <= 0) {
-                JOptionPane.showMessageDialog(null, "Kilos, precio y cajas deben ser mayores a 0.");
+            } else if (kilos <= 0 || precio <= 0 || cantidadCajas <= 0 || valorCaja <= 0) {
+                JOptionPane.showMessageDialog(null, "Kilos, precio, cajas y valor de caja deben ser mayores a 0.");
             } else {
-                FrutaEmbalada e = new FrutaEmbalada();
+                FrutaEmbalada e = new FrutaEmbalada(cantidadCajas, valorCaja);
                 e.setTipo_fruta(tipoFruta.trim());
                 e.setKilo(kilos);
                 e.setPrecio(precio);
-                e.setCantidad_cajas(cantidadCajas);
                 e.setId_bodegas(idBodega);
                 loteDAO.insertar(e);
                 JOptionPane.showMessageDialog(null, "Lote de fruta embalada guardado.");
@@ -80,26 +79,40 @@ public class LoteFrutaController {
         }
     }
 
-    public boolean estaPodrida(LoteFruta lote) {
-    if (lote.getCategoria().equals("Fresca")) {
-        return ((FrutaFresca) lote).isPodrida();
-    }
-    return false;
+   
+    
+    public void actualizarLoteFresca(int id, String tipoFruta, double kilos, double precio) {
+     try {
+         FrutaFresca f = new FrutaFresca();
+         f.setId_lote(id);
+         f.setTipo_fruta(tipoFruta);
+         f.setKilo(kilos);
+         f.setPrecio(precio);
+         loteDAO.actualizar(f);
+         JOptionPane.showMessageDialog(null, "Lote actualizado.");
+      } catch (PersistenciaException e) {
+            JOptionPane.showMessageDialog(null, "Error al actualizar: " + e.getMessage());
+      }
     }
     
-    public void actualizarLoteFresca(int id, String tipoFruta, double kilos, double precio, boolean podrida, int idBodega) {
-    try {
-        FrutaFresca f = new FrutaFresca();
-        f.setId_lote(id);
-        f.setTipo_fruta(tipoFruta);
-        f.setKilo(kilos);
-        f.setPrecio(precio);
-        f.setPodrida(podrida);
-        f.setId_bodegas(idBodega);
-        loteDAO.actualizar(f);
-        JOptionPane.showMessageDialog(null, "Lote actualizado.");
-    } catch (PersistenciaException e) {
-        JOptionPane.showMessageDialog(null, "Error al actualizar: " + e.getMessage());
+    public void actualizarLoteEmbalada(int id, String tipoFruta, double kilos, double precio, int cantidadCajas, double valorCaja, int idBodega) {
+        try {
+            if (tipoFruta == null || tipoFruta.trim().isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Ingrese el tipo de fruta.");
+            } else if (kilos <= 0 || precio <= 0 || cantidadCajas <= 0 || valorCaja <= 0) {
+                JOptionPane.showMessageDialog(null, "Kilos, precio, cajas y valor de caja deben ser mayores a 0.");
+            } else {
+                FrutaEmbalada e = new FrutaEmbalada(cantidadCajas, valorCaja);
+                e.setId_lote(id);
+                e.setTipo_fruta(tipoFruta.trim());
+                e.setKilo(kilos);
+                e.setPrecio(precio);
+                e.setId_bodegas(idBodega);
+                loteDAO.actualizar(e);
+                JOptionPane.showMessageDialog(null, "Lote de fruta embalada actualizado.");
+            }
+        } catch (PersistenciaException ex) {
+            JOptionPane.showMessageDialog(null, "Error al actualizar: " + ex.getMessage());
+        }
     }
-}
 }

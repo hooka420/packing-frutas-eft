@@ -11,11 +11,23 @@ package model;
 public class FrutaEmbalada extends LoteFruta{
     
     private int cantidad_cajas;
-    private double valorcaja = 2000;
+    private double valorcaja;
 
     public FrutaEmbalada() {
     }
 
+    public FrutaEmbalada(int cantidad_cajas, double valorcaja) {
+        this.cantidad_cajas = cantidad_cajas;
+        this.valorcaja = valorcaja;
+    }
+
+    public FrutaEmbalada(int cantidad_cajas, double valorcaja, int id_lote, String tipo_fruta, double kilo, double precio) {
+        super(id_lote, tipo_fruta, kilo, precio);
+        this.cantidad_cajas = cantidad_cajas;
+        this.valorcaja = valorcaja;
+    }
+
+    
     public FrutaEmbalada(int cantidad_cajas) {
         this.cantidad_cajas = cantidad_cajas;
     }
@@ -41,10 +53,6 @@ public class FrutaEmbalada extends LoteFruta{
         this.valorcaja = valorcaja;
     }
 
-    @Override
-    public String toString() {
-        return super.toString()+"FrutaEmbalada{" + "cantidad_cajas=" + cantidad_cajas + ", valorcaja=" + valorcaja + '}';
-    }
     
     @Override
     public String getCategoria() {
@@ -53,9 +61,12 @@ public class FrutaEmbalada extends LoteFruta{
 
     @Override
     public double calcularValorTotal() {
-        return super.calcularValorTotal() + valorcaja;
+        return super.calcularValorTotal() + (cantidad_cajas * valorcaja);
     }
-    
-    
+
+    @Override
+    public String toString() {
+        return super.toString() + "FrutaEmbalada{" + "cantidad_cajas=" + cantidad_cajas + ", valorcaja=" + valorcaja + '}';
+    }
     
 }

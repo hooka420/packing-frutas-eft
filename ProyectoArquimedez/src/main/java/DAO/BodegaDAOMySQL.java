@@ -17,6 +17,7 @@ import model.Bodega;
  */
 public class BodegaDAOMySQL implements BodegaDAO {
    
+    @Override
     public void insertar(Bodega bodega) throws PersistenciaException {
         String sql = "INSERT INTO bodegas (nombre) VALUES (?)";
         try (Connection con = Conexion.conectar();
@@ -29,6 +30,7 @@ public class BodegaDAOMySQL implements BodegaDAO {
         }
     }
 
+    @Override
     public void actualizar(Bodega bodega) throws PersistenciaException {
         String sql = "UPDATE bodegas SET nombre = ? WHERE id_bodegas = ?";
         try (Connection con = Conexion.conectar();
@@ -42,6 +44,7 @@ public class BodegaDAOMySQL implements BodegaDAO {
         }
     }
 
+    @Override
     public void eliminar(int id_bodegas) throws PersistenciaException {
         String sql = "DELETE FROM bodegas WHERE id_bodegas = ?";
         try (Connection con = Conexion.conectar();
@@ -54,6 +57,7 @@ public class BodegaDAOMySQL implements BodegaDAO {
         }
     }
 
+    @Override
     public Bodega buscarPorId(int id_bodegas) throws PersistenciaException {
         String sql = "SELECT id_bodegas, nombre FROM bodegas WHERE id_bodegas = ?";
         try (Connection con = Conexion.conectar();
@@ -74,6 +78,7 @@ public class BodegaDAOMySQL implements BodegaDAO {
         }
     }
 
+    @Override
     public ArrayList<Bodega> listar() throws PersistenciaException {
         ArrayList<Bodega> lista = new ArrayList<>();
         String sql = "SELECT id_bodegas, nombre FROM bodegas";

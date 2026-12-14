@@ -17,6 +17,7 @@ import model.Camion;
  */
 public class CamionDAOMySQL implements CamionDAO{
     
+    @Override
     public void insertar(Camion camion) throws PersistenciaException {
         String sql = "INSERT INTO camiones (patente, capacidad_toneladas, destino, estado_envio, id_lote) VALUES (?, ?, ?, ?, ?)";
         try (Connection con = Conexion.conectar();
@@ -39,6 +40,7 @@ public class CamionDAOMySQL implements CamionDAO{
         }
     }
 
+    @Override
     public void actualizar(Camion camion) throws PersistenciaException {
         String sql = "UPDATE camiones SET patente = ?, capacidad_toneladas = ?, destino = ?, estado_envio = ?, id_lote = ? WHERE id_camion = ?";
         try (Connection con = Conexion.conectar();
@@ -62,6 +64,7 @@ public class CamionDAOMySQL implements CamionDAO{
         }
     }
 
+    @Override
     public void eliminar(int id_camion) throws PersistenciaException {
         String sql = "DELETE FROM camiones WHERE id_camion = ?";
         try (Connection con = Conexion.conectar();
@@ -74,6 +77,7 @@ public class CamionDAOMySQL implements CamionDAO{
         }
     }
 
+    @Override
     public Camion buscarPorId(int id_camion) throws PersistenciaException {
         String sql = "SELECT id_camion, patente, capacidad_toneladas, destino, estado_envio, id_lote FROM camiones WHERE id_camion = ?";
         try (Connection con = Conexion.conectar();
@@ -98,6 +102,7 @@ public class CamionDAOMySQL implements CamionDAO{
         }
     }
 
+    @Override
     public ArrayList<Camion> listar() throws PersistenciaException {
         ArrayList<Camion> lista = new ArrayList<>();
         String sql = "SELECT id_camion, patente, capacidad_toneladas, destino, estado_envio, id_lote FROM camiones";
