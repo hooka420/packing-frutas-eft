@@ -105,7 +105,7 @@ public class CamionDAOMySQL implements CamionDAO{
     @Override
     public ArrayList<Camion> listar() throws PersistenciaException {
         ArrayList<Camion> lista = new ArrayList<>();
-        String sql = "SELECT id_camion, patente, capacidad_toneladas, destino, estado_envio, id_lote FROM camiones";
+        String sql = "SELECT id_camion, patente, capacidad_toneladas, destino, estado_envio, id_lote FROM camiones ORDER BY id_camion ASC";
         try (Connection con = Conexion.conectar();
              PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {

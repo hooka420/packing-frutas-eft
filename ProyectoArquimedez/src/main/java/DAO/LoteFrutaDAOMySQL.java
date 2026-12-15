@@ -55,7 +55,7 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
     public ArrayList<LoteFruta> listar() throws PersistenciaException {
         ArrayList<LoteFruta> lotes = new ArrayList<>();
         String sql = "SELECT id_lote, tipo_fruta, kilos, precio, categoria, podrida, costo_cajas, id_bodegas "
-                   + "FROM lotes_fruta ORDER BY id_lote DESC";
+                   + "FROM lotes_fruta ORDER BY id_lote ASC";
 
         try (Connection con = Conexion.conectar();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -125,75 +125,38 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
         }
     }
     public String buscarPorId(int id) throws PersistenciaException {
-    String sql = "SELECT * FROM lotes_fruta WHERE id_lote = ?";
+        String sql = "SELECT * FROM lotes_fruta WHERE id_lote = ?";
 
-    try (Connection con = Conexion.conectar();
-         PreparedStatement ps = con.prepareStatement(sql)) {
-
-        ps.setInt(1, id);
-        ResultSet rs = ps.executeQuery();
-
-        if (!rs.next()) {
-            return "No existe ese ID";
-        }
-
-        LoteFruta lote;
-        if (rs.getString("categoria").equals("Embalada")) {
-           double valor = rs.getDouble("precio");
-            int cajas = (int) (rs.getDouble("costo_cajas") / valor);
-            lote = new FrutaEmbalada(cajas, valor);
-        } else {
-            FrutaFresca fresca = new FrutaFresca();
-            fresca.setPodrida(rs.getBoolean("podrida"));
-            lote = fresca;
-        }
-        lote.setKilo(rs.getDouble("kilos"));
-        lote.setPrecio(rs.getDouble("precio"));
-
-        return rs.getString("tipo_fruta") + " - " + lote.getKilo()
-                + " kg - Total: $" + lote.calcularValorTotal()
-                + " - " + lote.getCategoria();
-
-    } catch (SQLException e) {
-        throw new PersistenciaException("Error al buscar el lote.", e);
-    }
-    }
-    
-
-    
-    public ArrayList<String> nombresBodegas() throws PersistenciaException {
-    ArrayList<String> nombres = new ArrayList<>();
-    try (Connection con = Conexion.conectar();
-         PreparedStatement ps = con.prepareStatement("SELECT nombre FROM bodegas");
-         ResultSet rs = ps.executeQuery()) {
-        while (rs.next()) {
-            nombres.add(rs.getString("nombre"));
-        }
-        return nombres;
-    } catch (SQLException e) {
-        throw new PersistenciaException("Error al listar bodegas.", e);
-    }
-}
-
-    public int idBodega(String nombre) throws PersistenciaException {
         try (Connection con = Conexion.conectar();
-             PreparedStatement ps = con.prepareStatement("SELECT id_bodegas FROM bodegas WHERE nombre = ?")) {
-            ps.setString(1, nombre);
-            ResultSet rs = ps.executeQuery();
-            return rs.next() ? rs.getInt("id_bodegas") : 0;
-        } catch (SQLException e) {
-            throw new PersistenciaException("Error al buscar la bodega.", e);
-        }
-    }
+             PreparedStatement ps = con.prepareStatement(sql)) {
 
-    public String nombreBodega(int id) throws PersistenciaException {
-        try (Connection con = Conexion.conectar();
-             PreparedStatement ps = con.prepareStatement("SELECT nombre FROM bodegas WHERE id_bodegas = ?")) {
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
-            return rs.next() ? rs.getString("nombre") : "Sin bodega";
+
+            if (!rs.next()) {
+                return "No existe ese ID";
+            }
+
+            LoteFruta lote;
+            if (rs.getString("categoria").equals("Embalada")) {
+               double valor = rs.getDouble("precio");
+                int cajas = (int) (rs.getDouble("costo_cajas") / valor);
+                lote = new FrutaEmbalada(cajas, valor);
+            } else {
+                FrutaFresca fresca = new FrutaFresca();
+                fresca.setPodrida(rs.getBoolean("podrida"));
+                lote = fresca;
+            }
+            lote.setKilo(rs.getDouble("kilos"));
+            lote.setPrecio(rs.getDouble("precio"));
+
+            return rs.getString("tipo_fruta") + " - " + lote.getKilo()
+                    + " kg - Total: $" + lote.calcularValorTotal()
+                    + " - " + lote.getCategoria();
+
         } catch (SQLException e) {
-            throw new PersistenciaException("Error al buscar la bodega.", e);
+            throw new PersistenciaException("Error al buscar el lote.", e);
         }
-}
+    }
+   
 }
