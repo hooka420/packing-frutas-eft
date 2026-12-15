@@ -25,8 +25,8 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
         String sql = "INSERT INTO lotes_fruta (tipo_fruta, kilos, precio, categoria, podrida, costo_cajas, id_bodegas) "
                    + "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-        try (Connection con = Conexion.conectar();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try(Connection con = Conexion.conectar();
+            PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, lote.getTipo_fruta());
             ps.setDouble(2, lote.getKilo());
@@ -46,7 +46,7 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
             ps.setInt(7, lote.getId_bodegas());
             ps.executeUpdate();
 
-        } catch (SQLException e) {
+        } catch(SQLException e) {
             throw new PersistenciaException("Error al guardar el lote en la base de datos.", e);
         }
     }
@@ -57,19 +57,19 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
         String sql = "SELECT id_lote, tipo_fruta, kilos, precio, categoria, podrida, costo_cajas, id_bodegas "
                    + "FROM lotes_fruta ORDER BY id_lote ASC";
 
-        try (Connection con = Conexion.conectar();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try(Connection con = Conexion.conectar();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 String categoria = rs.getString("categoria");
                 LoteFruta lote;
 
                 if (categoria.equals("Embalada")) {
-                double valor = rs.getDouble("precio");
-                int cajas = (int) (rs.getDouble("costo_cajas") / valor);
-                lote = new FrutaEmbalada(cajas, valor);
-                }else{
+                    double valor = rs.getDouble("precio");
+                    int cajas = (int) (rs.getDouble("costo_cajas") / valor);
+                    lote = new FrutaEmbalada(cajas, valor);
+                } else{
                     FrutaFresca fresca = new FrutaFresca();
                     fresca.setPodrida(rs.getBoolean("podrida"));
                     lote = fresca;
@@ -86,6 +86,7 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
         } catch (SQLException e) {
             throw new PersistenciaException("Error al obtener la lista de lotes.", e);
         }
+        
         return lotes;
     }
 
@@ -93,8 +94,8 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
     public void actualizar(LoteFruta f) throws PersistenciaException {
         String sql = "UPDATE lotes_fruta SET tipo_fruta = ?, kilos = ?, precio = ? WHERE id_lote = ?";
 
-        try (Connection con = Conexion.conectar(); // usa tu método de conexión actual
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try(Connection con = Conexion.conectar(); 
+            PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, f.getTipo_fruta());
             ps.setDouble(2, f.getKilo());
@@ -105,7 +106,7 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
             if (filas == 0) {
                 throw new PersistenciaException("No se encontró ningún lote con el ID " + f.getId_lote());
             }
-        } catch (SQLException e) {
+        } catch(SQLException e) {
             throw new PersistenciaException("Error en BD al actualizar lote: " + e.getMessage());
         }
     }
@@ -114,21 +115,22 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
     public void eliminar(int idLote) throws PersistenciaException {
         String sql = "DELETE FROM lotes_fruta WHERE id_lote = ?";
 
-        try (Connection con = Conexion.conectar();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try(Connection con = Conexion.conectar();
+            PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, idLote);
             ps.executeUpdate();
 
-        } catch (SQLException e) {
+        } catch(SQLException e) {
             throw new PersistenciaException("Error al eliminar el lote.", e);
         }
     }
+    
     public String buscarPorId(int id) throws PersistenciaException {
         String sql = "SELECT * FROM lotes_fruta WHERE id_lote = ?";
 
-        try (Connection con = Conexion.conectar();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try(Connection con = Conexion.conectar();
+            PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
@@ -138,6 +140,7 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
             }
 
             LoteFruta lote;
+            
             if (rs.getString("categoria").equals("Embalada")) {
                double valor = rs.getDouble("precio");
                 int cajas = (int) (rs.getDouble("costo_cajas") / valor);

@@ -30,7 +30,8 @@ public class CamionController {
                 camionDAO.insertar(c);
                 JOptionPane.showMessageDialog(null, "Camion guardado con exito.");
             }
-        } catch (PersistenciaException e) {
+            
+        } catch(PersistenciaException e) {
             JOptionPane.showMessageDialog(null, "Error al guardar camion: " + e.getMessage());
         }
     }
@@ -52,6 +53,7 @@ public class CamionController {
                 camionDAO.actualizar(c);
                 JOptionPane.showMessageDialog(null, "Camion actualizado con exito.");
             }
+            
         } catch (PersistenciaException e) {
             JOptionPane.showMessageDialog(null, "Error al actualizar camion: " + e.getMessage());
         }

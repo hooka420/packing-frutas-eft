@@ -20,8 +20,8 @@ public class CamionDAOMySQL implements CamionDAO{
     @Override
     public void insertar(Camion camion) throws PersistenciaException {
         String sql = "INSERT INTO camiones (patente, capacidad_toneladas, destino, estado_envio, id_lote) VALUES (?, ?, ?, ?, ?)";
-        try (Connection con = Conexion.conectar();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try(Connection con = Conexion.conectar();
+            PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, camion.getPatente());
             ps.setDouble(2, camion.getCapacidad_toneladas());
@@ -35,7 +35,8 @@ public class CamionDAOMySQL implements CamionDAO{
             }
 
             ps.executeUpdate();
-        } catch (SQLException e) {
+            
+        } catch(SQLException e) {
             throw new PersistenciaException("Error al insertar camion: " + e.getMessage(), e);
         }
     }
@@ -43,8 +44,8 @@ public class CamionDAOMySQL implements CamionDAO{
     @Override
     public void actualizar(Camion camion) throws PersistenciaException {
         String sql = "UPDATE camiones SET patente = ?, capacidad_toneladas = ?, destino = ?, estado_envio = ?, id_lote = ? WHERE id_camion = ?";
-        try (Connection con = Conexion.conectar();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try(Connection con = Conexion.conectar();
+            PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, camion.getPatente());
             ps.setDouble(2, camion.getCapacidad_toneladas());
@@ -59,6 +60,7 @@ public class CamionDAOMySQL implements CamionDAO{
 
             ps.setInt(6, camion.getId_camion());
             ps.executeUpdate();
+            
         } catch (SQLException e) {
             throw new PersistenciaException("Error al actualizar camion: " + e.getMessage(), e);
         }
@@ -67,12 +69,13 @@ public class CamionDAOMySQL implements CamionDAO{
     @Override
     public void eliminar(int id_camion) throws PersistenciaException {
         String sql = "DELETE FROM camiones WHERE id_camion = ?";
-        try (Connection con = Conexion.conectar();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try(Connection con = Conexion.conectar();
+            PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, id_camion);
             ps.executeUpdate();
-        } catch (SQLException e) {
+            
+        } catch(SQLException e) {
             throw new PersistenciaException("Error al eliminar camion: " + e.getMessage(), e);
         }
     }
@@ -80,11 +83,11 @@ public class CamionDAOMySQL implements CamionDAO{
     @Override
     public Camion buscarPorId(int id_camion) throws PersistenciaException {
         String sql = "SELECT id_camion, patente, capacidad_toneladas, destino, estado_envio, id_lote FROM camiones WHERE id_camion = ?";
-        try (Connection con = Conexion.conectar();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try(Connection con = Conexion.conectar();
+            PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, id_camion);
-            try (ResultSet rs = ps.executeQuery()) {
+            try(ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     Camion c = new Camion();
                     c.setId_camion(rs.getInt("id_camion"));
@@ -97,7 +100,8 @@ public class CamionDAOMySQL implements CamionDAO{
                 }
             }
             return null;
-        } catch (SQLException e) {
+            
+        } catch(SQLException e) {
             throw new PersistenciaException("Error al buscar camion: " + e.getMessage(), e);
         }
     }
@@ -106,9 +110,9 @@ public class CamionDAOMySQL implements CamionDAO{
     public ArrayList<Camion> listar() throws PersistenciaException {
         ArrayList<Camion> lista = new ArrayList<>();
         String sql = "SELECT id_camion, patente, capacidad_toneladas, destino, estado_envio, id_lote FROM camiones ORDER BY id_camion ASC";
-        try (Connection con = Conexion.conectar();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try(Connection con = Conexion.conectar();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 Camion c = new Camion();
@@ -121,7 +125,8 @@ public class CamionDAOMySQL implements CamionDAO{
                 lista.add(c);
             }
             return lista;
-        } catch (SQLException e) {
+            
+        } catch(SQLException e) {
             throw new PersistenciaException("Error al listar camiones: " + e.getMessage(), e);
         }
     }

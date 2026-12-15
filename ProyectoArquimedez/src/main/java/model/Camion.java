@@ -13,7 +13,7 @@ public class Camion {
     private String patente;
     private double capacidad_toneladas;
     private String destino;
-    private String estado_envio; // pa ver si estan "En patio", "En ruta", "Entregado"
+    private String estado_envio; 
     private int id_lote;
 
     public Camion() {
@@ -82,7 +82,5 @@ public class Camion {
                 ", capacidad_toneladas=" + capacidad_toneladas + ", destino=" 
                 + destino + ", estado_envio=" + estado_envio + ", id_lote=" + id_lote + '}';
     }
-    
-    
     
 }

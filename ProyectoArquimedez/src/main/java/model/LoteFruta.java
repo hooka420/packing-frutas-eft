@@ -77,10 +77,6 @@ public abstract class LoteFruta {
     
     public abstract String getCategoria();
     
-    
-    
-
-    
 }
 
 
