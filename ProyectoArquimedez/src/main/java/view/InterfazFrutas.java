@@ -4,7 +4,7 @@
  */
 package view;
 
-import DAO.PersistenciaException;
+
 import controller.CamionController;
 import controller.LoteFrutaController;
 import javax.swing.JOptionPane;
@@ -30,9 +30,9 @@ public class InterfazFrutas extends javax.swing.JFrame {
         private BodegaController bodegaController = new controller.BodegaController();
     public InterfazFrutas() {
         initComponents();
-        // solo se pueden editar Nombre, Kilos y Precio
+        
         DefaultTableModel modelo = new DefaultTableModel(new Object[]{
-            "ID Lote", "Nombre", "Kilos", "Precio", "Categoria", "Total", "Id Bodega"}, 0) {
+            "ID Lote", "Nombre", "Kilos", "Precio", "Categoria", "Total", "Bodega"}, 0) {
             @Override
             public boolean isCellEditable(int fila, int columna) {
                 return columna == 1 || columna == 2 || columna == 3;
@@ -402,10 +402,10 @@ public class InterfazFrutas extends javax.swing.JFrame {
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(buscaFruta, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(Buscar_fruta, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
+                                .addComponent(Buscar_fruta, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(34, 34, 34)
                                 .addComponent(Result_bus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                        .addGap(64, 64, 64))
+                        .addContainerGap())
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(idlote, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -434,18 +434,17 @@ public class InterfazFrutas extends javax.swing.JFrame {
                                     .addComponent(Pre, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(precio, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                                .addComponent(precio, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                .addGap(168, 168, 168))
-                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                .addGap(29, 29, 29)))
+                                                .addGap(107, 107, 107)
+                                                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                        .addGap(29, 29, 29)
                                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 815, javax.swing.GroupLayout.PREFERRED_SIZE))))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(174, 174, 174)
                                 .addComponent(cbBodega, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(Elim_fruit, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addGap(65, 96, Short.MAX_VALUE))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -979,7 +978,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
         String nom = tabla_frutas.getValueAt(i, 1).toString();
         double k = Double.parseDouble(tabla_frutas.getValueAt(i, 2).toString());
         double prec = Double.parseDouble(tabla_frutas.getValueAt(i, 3).toString());
-        int bodega = Integer.parseInt(tabla_frutas.getValueAt(i, 6).toString());
+        int bodega = controller.idBodega(tabla_frutas.getValueAt(i, 6).toString());
 
         boolean podrida = frutapodrida.isSelected();
 
