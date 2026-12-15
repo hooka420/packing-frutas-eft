@@ -119,18 +119,36 @@ public class LoteFrutaController {
         }
     }
     public String buscarLote(int id) {
-    try {
-        return loteDAO.buscarPorId(id);
-    }catch (PersistenciaException e) {
-        return e.getMessage();
-        }
+        try {
+            return loteDAO.buscarPorId(id);
+        }catch (PersistenciaException e) {
+            return e.getMessage();
+            }
     }
     
     public String nombreBodega(int id) {
-    try {
-        return loteDAO.nombreBodega(id);
-    } catch (PersistenciaException e) {
-        return "Error";
+        try {
+            return loteDAO.nombreBodega(id);
+        } catch (PersistenciaException e) {
+            return "Error";
+        }
     }
-}
+    
+    public int idBodega(String nombre) {
+        try {
+            return loteDAO.idBodega(nombre);
+        } catch (PersistenciaException e) {
+            JOptionPane.showMessageDialog(null, "Error al buscar bodega: " + e.getMessage());
+            return 0;
+        }
+    }
+    
+    public ArrayList<String> nombresBodegas() {
+        try {
+            return loteDAO.nombresBodegas();
+        } catch (PersistenciaException e) {
+            JOptionPane.showMessageDialog(null, "Error al listar bodegas: " + e.getMessage());
+            return new ArrayList<>();
+        }
+    }
 }

@@ -159,22 +159,41 @@ public class LoteFrutaDAOMySQL implements LoteFrutaDAO {
     }
     }
     
-    public String nombreBodega(int id) throws PersistenciaException {
-    String sql = "SELECT nombre FROM bodegas WHERE id_bodegas = ?";
 
+    
+    public ArrayList<String> nombresBodegas() throws PersistenciaException {
+    ArrayList<String> nombres = new ArrayList<>();
     try (Connection con = Conexion.conectar();
-         PreparedStatement ps = con.prepareStatement(sql)) {
-
-        ps.setInt(1, id);
-        ResultSet rs = ps.executeQuery();
-
-        if (rs.next()) {
-            return rs.getString("nombre");
+         PreparedStatement ps = con.prepareStatement("SELECT nombre FROM bodegas");
+         ResultSet rs = ps.executeQuery()) {
+        while (rs.next()) {
+            nombres.add(rs.getString("nombre"));
         }
-        return "Sin bodega";
-
+        return nombres;
     } catch (SQLException e) {
-        throw new PersistenciaException("Error al buscar la bodega.", e);
+        throw new PersistenciaException("Error al listar bodegas.", e);
     }
+}
+
+    public int idBodega(String nombre) throws PersistenciaException {
+        try (Connection con = Conexion.conectar();
+             PreparedStatement ps = con.prepareStatement("SELECT id_bodegas FROM bodegas WHERE nombre = ?")) {
+            ps.setString(1, nombre);
+            ResultSet rs = ps.executeQuery();
+            return rs.next() ? rs.getInt("id_bodegas") : 0;
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al buscar la bodega.", e);
+        }
+    }
+
+    public String nombreBodega(int id) throws PersistenciaException {
+        try (Connection con = Conexion.conectar();
+             PreparedStatement ps = con.prepareStatement("SELECT nombre FROM bodegas WHERE id_bodegas = ?")) {
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            return rs.next() ? rs.getString("nombre") : "Sin bodega";
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al buscar la bodega.", e);
+        }
 }
 }
