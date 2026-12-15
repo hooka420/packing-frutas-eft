@@ -11,7 +11,5 @@ package model;
 public interface Descuento{
     
     double calcularDesc();
-    
-    
-    
+   
 }

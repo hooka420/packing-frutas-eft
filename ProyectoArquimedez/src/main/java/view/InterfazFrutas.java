@@ -28,28 +28,29 @@ public class InterfazFrutas extends javax.swing.JFrame {
         private CamionController camionCtrl = new CamionController();
         private LoteFrutaController loteCtrl = new LoteFrutaController();
         private BodegaController bodegaController = new controller.BodegaController();
-    public InterfazFrutas() {
-        initComponents();
         
-        DefaultTableModel modelo = new DefaultTableModel(new Object[]{
-            "ID Lote", "Nombre", "Kilos", "Precio", "Categoria", "Total", "Bodega"}, 0) {
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return columna == 1 || columna == 2 || columna == 3;
-            }
-        };
-        tabla_frutas.setModel(modelo);
-        refrescarVistaCamiones();
-        cargarBodega();
-        cargarTabla();
-        cargarComboLotes();
-        cargarComboSalida();
-       
-        mostrarCajas();
-        cargarTablaBodegas();
-        cargarTablaResumen();
-        
-    }
+        public InterfazFrutas() {
+            initComponents();
+
+            DefaultTableModel modelo = new DefaultTableModel(new Object[]{
+                "ID Lote", "Nombre", "Kilos", "Precio", "Categoria", "Total", "Bodega"}, 0) {
+                @Override
+                public boolean isCellEditable(int fila, int columna) {
+                    return columna == 1 || columna == 2 || columna == 3;
+                }
+            };
+            tabla_frutas.setModel(modelo);
+            refrescarVistaCamiones();
+            cargarBodega();
+            cargarTabla();
+            cargarComboLotes();
+            cargarComboSalida();
+
+            mostrarCajas();
+            cargarTablaBodegas();
+            cargarTablaResumen();
+
+        }
     
     
    
@@ -59,6 +60,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
         cargarCombosLotesCamion();
         cargarCombosPatentesCamion();
         cargarTablaCamiones("");
+        cargarTablaResumen(); 
     }
     
     public void cargarEstadosCamion() {
@@ -70,41 +72,38 @@ public class InterfazFrutas extends javax.swing.JFrame {
     }
     
     private void cargarComboLotes() {
-        Regis_lot.removeAllItems();
-
-        for (LoteFruta lote : controller.listarLotes()) {
-            Regis_lot.addItem(lote.getId_lote() + " - " + lote.getTipo_fruta());
-        }
+        cargarCombosLotesCamion();
     }
     
     public void cargarCombosLotesCamion() {
         Regis_lot.removeAllItems();
         Actuali_lot.removeAllItems();
+
         for (model.LoteFruta lote : loteCtrl.listarLotes()) {
-            String item = lote.getId_lote() + " - " + lote.getTipo_fruta();
-            Regis_lot.addItem(item);
-            Actuali_lot.addItem(item);
+            String texto = lote.getTipo_fruta() + " (lote " + lote.getId_lote() + ")";
+            Regis_lot.addItem(texto);
+            Actuali_lot.addItem(texto);
         }
-         
     }
 
     public void cargarCombosPatentesCamion() {
-        jComboBox2.removeAllItems();
+        comboAct.removeAllItems(); 
         Busc_cam.removeAllItems();
         Busc_cam.addItem("Todos");
         for (model.Camion c : camionCtrl.listarCamiones()) {
-            jComboBox2.addItem(c.getId_camion() + " - " + c.getPatente());
+            comboAct.addItem(c.getId_camion() + " - " + c.getPatente()); 
             Busc_cam.addItem(c.getPatente());
         }
     }
     
     public void cargarTablaCamiones(String patenteFiltro) {
-        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tabla_camion.getModel();
+        DefaultTableModel modelo = (DefaultTableModel) tabla_camion.getModel();
         modelo.setRowCount(0);
 
         for (model.Camion c : camionCtrl.listarCamiones()) {
             if (patenteFiltro.isEmpty() || patenteFiltro.equals("Todos") 
-                    || c.getPatente().equalsIgnoreCase(patenteFiltro)) {
+                    || c.getPatente().equals(patenteFiltro)) {
+                
                 modelo.addRow(new Object[]{
                     c.getId_camion(),
                     c.getPatente(),
@@ -119,13 +118,14 @@ public class InterfazFrutas extends javax.swing.JFrame {
     }
     
     private String salidaDeLote(Object idLote) {
-    for (LoteFruta lote : controller.listarLotes()) {
-        if (String.valueOf(lote.getId_lote()).equals(String.valueOf(idLote))) {
-            return controller.nombreBodega(lote.getId_bodegas());
+        for (LoteFruta lote : controller.listarLotes()) {
+            if (String.valueOf(lote.getId_lote()).equals(String.valueOf(idLote))) {
+                return controller.nombreBodega(lote.getId_bodegas());
+            }
         }
+        return "Sin bodega";
     }
-    return "Sin bodega";
-}
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -145,72 +145,72 @@ public class InterfazFrutas extends javax.swing.JFrame {
         combo_bodega = new javax.swing.JComboBox<>();
         Busc_bog = new javax.swing.JButton();
         Nom_bog = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
+        nomBodega = new javax.swing.JLabel();
+        buscaBodega = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tabla_resumen = new javax.swing.JTable();
         jPanel1 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
+        nombreF = new javax.swing.JLabel();
+        kilo = new javax.swing.JLabel();
         Pre = new javax.swing.JLabel();
         nombre = new javax.swing.JTextField();
         precio = new javax.swing.JTextField();
         kilos = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
+        deleteF = new javax.swing.JLabel();
         idlote = new javax.swing.JTextField();
         Regis_fruit = new javax.swing.JButton();
         Elim_fruit = new javax.swing.JButton();
         frutapodrida = new javax.swing.JRadioButton();
         jScrollPane3 = new javax.swing.JScrollPane();
         tabla_frutas = new javax.swing.JTable();
-        jLabel5 = new javax.swing.JLabel();
+        categoriaF = new javax.swing.JLabel();
         Buscar_fruta = new javax.swing.JButton();
         combocat = new javax.swing.JComboBox<>();
         jLabel1 = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
+        buscaloteid = new javax.swing.JLabel();
         CantC = new javax.swing.JLabel();
         valorC = new javax.swing.JLabel();
         Valor_caj = new javax.swing.JTextField();
         Ccaja = new javax.swing.JTextField();
         Result_bus = new javax.swing.JLabel();
         buscaFruta = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jLabel24 = new javax.swing.JLabel();
+        ActualizaFruta = new javax.swing.JButton();
+        nombreBod = new javax.swing.JLabel();
         cbBodega = new javax.swing.JComboBox<>();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tabla_camion = new javax.swing.JTable();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
+        patenteC = new javax.swing.JLabel();
+        CapacidadTon = new javax.swing.JLabel();
+        destinoC = new javax.swing.JLabel();
         patente = new javax.swing.JTextField();
         ct = new javax.swing.JTextField();
         envio = new javax.swing.JTextField();
-        jLabel12 = new javax.swing.JLabel();
+        deleteC = new javax.swing.JLabel();
         idcamion = new javax.swing.JTextField();
-        jLabel13 = new javax.swing.JLabel();
+        resultAct = new javax.swing.JLabel();
         Regis_camion = new javax.swing.JButton();
         Bus_mion = new javax.swing.JButton();
         Elim_mion = new javax.swing.JButton();
         Actuali_mon = new javax.swing.JButton();
         Regis_lot = new javax.swing.JComboBox<>();
-        jLabel14 = new javax.swing.JLabel();
-        jComboBox2 = new javax.swing.JComboBox<>();
+        labelidLote = new javax.swing.JLabel();
+        comboAct = new javax.swing.JComboBox<>();
         Busc_cam = new javax.swing.JComboBox<>();
-        jLabel15 = new javax.swing.JLabel();
-        jLabel16 = new javax.swing.JLabel();
-        jLabel17 = new javax.swing.JLabel();
-        jLabel18 = new javax.swing.JLabel();
-        jLabel19 = new javax.swing.JLabel();
+        BuscaCamion = new javax.swing.JLabel();
+        select = new javax.swing.JLabel();
+        actTon = new javax.swing.JLabel();
+        ActDest = new javax.swing.JLabel();
+        ActEstEnvio = new javax.swing.JLabel();
         Actuali_lot = new javax.swing.JComboBox<>();
-        jLabel20 = new javax.swing.JLabel();
+        ActID = new javax.swing.JLabel();
         envio1 = new javax.swing.JTextField();
         ct1 = new javax.swing.JTextField();
         Actu_estatus = new javax.swing.JComboBox<>();
-        jLabel21 = new javax.swing.JLabel();
-        jLabel22 = new javax.swing.JLabel();
-        jLabel23 = new javax.swing.JLabel();
-        jLabel25 = new javax.swing.JLabel();
+        resultadoR = new javax.swing.JLabel();
+        resultadoDelete = new javax.swing.JLabel();
+        resultadoB = new javax.swing.JLabel();
+        salidaC = new javax.swing.JLabel();
         cbSalida = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -250,9 +250,9 @@ public class InterfazFrutas extends javax.swing.JFrame {
         Busc_bog.setText("Buscar Bodega");
         Busc_bog.addActionListener(this::Busc_bogActionPerformed);
 
-        jLabel4.setText("Nombre de Bodega");
+        nomBodega.setText("Nombre de Bodega");
 
-        jLabel8.setText("Buscar bodega");
+        buscaBodega.setText("Buscar bodega");
 
         tabla_resumen.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -282,10 +282,10 @@ public class InterfazFrutas extends javax.swing.JFrame {
                                 .addComponent(Regis_bog, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(Actuali_bog, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(Elim_bog, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addComponent(jLabel4))
+                            .addComponent(nomBodega))
                         .addGap(49, 49, 49)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel8)
+                            .addComponent(buscaBodega)
                             .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 470, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addComponent(combo_bodega, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -299,11 +299,11 @@ public class InterfazFrutas extends javax.swing.JFrame {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGap(46, 46, 46)
-                        .addComponent(jLabel4)
+                        .addComponent(nomBodega)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jLabel8)
+                        .addComponent(buscaBodega)
                         .addGap(14, 14, 14)))
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(combo_bodega, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -325,9 +325,9 @@ public class InterfazFrutas extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Bodega", jPanel3);
 
-        jLabel2.setText("Nombre Fruta");
+        nombreF.setText("Nombre Fruta");
 
-        jLabel3.setText("Kilos");
+        kilo.setText("Kilos");
 
         Pre.setText("Precio");
 
@@ -335,7 +335,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
 
         kilos.addActionListener(this::kilosActionPerformed);
 
-        jLabel6.setText("ID Lote a eliminar");
+        deleteF.setText("ID Lote a eliminar");
 
         Regis_fruit.setText("Registrar lote de Fruta ");
         Regis_fruit.addActionListener(this::Regis_fruitActionPerformed);
@@ -362,9 +362,14 @@ public class InterfazFrutas extends javax.swing.JFrame {
                 return types [columnIndex];
             }
         });
+        tabla_frutas.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tabla_frutasMouseClicked(evt);
+            }
+        });
         jScrollPane3.setViewportView(tabla_frutas);
 
-        jLabel5.setText("Categoria Fruta");
+        categoriaF.setText("Categoria Fruta");
 
         Buscar_fruta.setText("Buscar Fruta");
         Buscar_fruta.addActionListener(this::Buscar_frutaActionPerformed);
@@ -372,7 +377,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
         combocat.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Fresca", "Embalada" }));
         combocat.addActionListener(this::combocatActionPerformed);
 
-        jLabel11.setText("Buscar lote por id");
+        buscaloteid.setText("Buscar lote por id");
 
         CantC.setText("Cantidad de Cajas");
 
@@ -380,10 +385,10 @@ public class InterfazFrutas extends javax.swing.JFrame {
 
         Result_bus.setText("Resultado");
 
-        jButton1.setText("Actualizar Fruta ");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        ActualizaFruta.setText("Actualizar Fruta ");
+        ActualizaFruta.addActionListener(this::ActualizaFrutaActionPerformed);
 
-        jLabel24.setText("Nombre Bodega");
+        nombreBod.setText("Nombre Bodega");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -398,7 +403,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
                         .addComponent(jLabel1)
                         .addGap(46, 46, 46)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(buscaloteid, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(buscaFruta, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -409,13 +414,13 @@ public class InterfazFrutas extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(idlote, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(kilo, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(categoriaF, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jLabel24))
+                                .addComponent(nombreBod))
                             .addComponent(kilos, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(deleteF, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(147, 147, 147)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -428,7 +433,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(nombre, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(nombreF, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(18, 18, 18)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(Pre, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -437,7 +442,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
                                             .addComponent(precio, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addGroup(jPanel1Layout.createSequentialGroup()
                                                 .addGap(107, 107, 107)
-                                                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                                .addComponent(ActualizaFruta, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                         .addGap(29, 29, 29)
                                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 815, javax.swing.GroupLayout.PREFERRED_SIZE))))
                             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -451,12 +456,12 @@ public class InterfazFrutas extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(29, 29, 29)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel24))
+                    .addComponent(categoriaF)
+                    .addComponent(nombreBod))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(jLabel11)
+                    .addComponent(buscaloteid)
                     .addComponent(combocat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cbBodega, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -464,7 +469,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(Pre)
-                            .addComponent(jLabel2)))
+                            .addComponent(nombreF)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(buscaFruta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -477,7 +482,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
                             .addComponent(nombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(precio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(38, 38, 38)
-                        .addComponent(jLabel3)
+                        .addComponent(kilo)
                         .addGap(26, 26, 26)
                         .addComponent(kilos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(51, 51, 51)
@@ -493,13 +498,13 @@ public class InterfazFrutas extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(Regis_fruit)
                         .addGap(94, 94, 94)
-                        .addComponent(jLabel6)
+                        .addComponent(deleteF)
                         .addGap(18, 18, 18)
                         .addComponent(idlote, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(16, 16, 16)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(Elim_fruit)
-                            .addComponent(jButton1)))
+                            .addComponent(ActualizaFruta)))
                     .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 579, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(38, 38, 38))
         );
@@ -527,15 +532,15 @@ public class InterfazFrutas extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tabla_camion);
 
-        jLabel7.setText("Patente");
+        patenteC.setText("Patente");
 
-        jLabel9.setText("Capacidad Toneladas");
+        CapacidadTon.setText("Capacidad Toneladas");
 
-        jLabel10.setText("Destino");
+        destinoC.setText("Destino");
 
-        jLabel12.setText("ID Camion para eliminar");
+        deleteC.setText("ID Camion para eliminar");
 
-        jLabel13.setText("Resultado:");
+        resultAct.setText("Resultado:");
 
         Regis_camion.setText("Registrar Camion");
         Regis_camion.addActionListener(this::Regis_camionActionPerformed);
@@ -552,39 +557,39 @@ public class InterfazFrutas extends javax.swing.JFrame {
         Regis_lot.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         Regis_lot.addActionListener(this::Regis_lotActionPerformed);
 
-        jLabel14.setText("ID lote");
+        labelidLote.setText("ID lote");
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jComboBox2.addActionListener(this::jComboBox2ActionPerformed);
+        comboAct.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        comboAct.addActionListener(this::comboActActionPerformed);
 
         Busc_cam.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         Busc_cam.addActionListener(this::Busc_camActionPerformed);
 
-        jLabel15.setText("Buscar camion por placa");
+        BuscaCamion.setText("Buscar camion por placa");
 
-        jLabel16.setText("Selecciona la patente del camion que desea actualizar");
+        select.setText("Selecciona la patente del camion que desea actualizar");
 
-        jLabel17.setText("Actualizar Capacidad de toneladas");
+        actTon.setText("Actualizar Capacidad de toneladas");
 
-        jLabel18.setText("Actualizar Destino");
+        ActDest.setText("Actualizar Destino");
 
-        jLabel19.setText("Actualizar Estado Envio");
+        ActEstEnvio.setText("Actualizar Estado Envio");
 
         Actuali_lot.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         Actuali_lot.addActionListener(this::Actuali_lotActionPerformed);
 
-        jLabel20.setText("Actualizar ID lote");
+        ActID.setText("Actualizar ID lote");
 
         Actu_estatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         Actu_estatus.addActionListener(this::Actu_estatusActionPerformed);
 
-        jLabel21.setText("Resultado:");
+        resultadoR.setText("Resultado:");
 
-        jLabel22.setText("Resultado");
+        resultadoDelete.setText("Resultado");
 
-        jLabel23.setText("Resultado");
+        resultadoB.setText("Resultado");
 
-        jLabel25.setText("Salida");
+        salidaC.setText("Salida");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -596,9 +601,9 @@ public class InterfazFrutas extends javax.swing.JFrame {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(patenteC, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
-                                .addComponent(jLabel9))
+                                .addComponent(CapacidadTon))
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addComponent(patente, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
@@ -606,21 +611,21 @@ public class InterfazFrutas extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(envio, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(destinoC, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel25, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(salidaC, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(65, 65, 65)
-                        .addComponent(jLabel14))
+                        .addComponent(labelidLote))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(Regis_camion, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel21))
+                        .addComponent(resultadoR))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(cbSalida, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(Regis_lot, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel16)
-                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(select)
+                    .addComponent(comboAct, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(jPanel2Layout.createSequentialGroup()
@@ -630,30 +635,30 @@ public class InterfazFrutas extends javax.swing.JFrame {
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                         .addComponent(ct1)
-                                        .addComponent(jLabel19, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE))
-                                    .addComponent(jLabel17))
+                                        .addComponent(ActEstEnvio, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE))
+                                    .addComponent(actTon))
                                 .addGap(31, 31, 31)))
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(envio1)
                             .addComponent(Actuali_lot, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel18, javax.swing.GroupLayout.DEFAULT_SIZE, 102, Short.MAX_VALUE)
-                            .addComponent(jLabel20, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addComponent(ActDest, javax.swing.GroupLayout.DEFAULT_SIZE, 102, Short.MAX_VALUE)
+                            .addComponent(ActID, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addComponent(Actuali_mon, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 322, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(resultAct, javax.swing.GroupLayout.PREFERRED_SIZE, 322, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Elim_mion)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(idcamion, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel22))
-                    .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(resultadoDelete))
+                    .addComponent(deleteC, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(Busc_cam, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(44, 44, 44)
                         .addComponent(Bus_mion))
-                    .addComponent(jLabel15)
-                    .addComponent(jLabel23)
+                    .addComponent(BuscaCamion)
+                    .addComponent(resultadoB)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 814, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -662,10 +667,10 @@ public class InterfazFrutas extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(39, 39, 39)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
-                    .addComponent(jLabel9)
-                    .addComponent(jLabel10)
-                    .addComponent(jLabel15))
+                    .addComponent(patenteC)
+                    .addComponent(CapacidadTon)
+                    .addComponent(destinoC)
+                    .addComponent(BuscaCamion))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(patente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -674,13 +679,13 @@ public class InterfazFrutas extends javax.swing.JFrame {
                     .addComponent(Busc_cam, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Bus_mion))
                 .addGap(10, 10, 10)
-                .addComponent(jLabel23)
+                .addComponent(resultadoB)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel25)
-                            .addComponent(jLabel14))
+                            .addComponent(salidaC)
+                            .addComponent(labelidLote))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(cbSalida, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -688,31 +693,31 @@ public class InterfazFrutas extends javax.swing.JFrame {
                         .addGap(53, 53, 53)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(Regis_camion)
-                            .addComponent(jLabel21))
+                            .addComponent(resultadoR))
                         .addGap(57, 57, 57)
-                        .addComponent(jLabel12)
+                        .addComponent(deleteC)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(idcamion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel22))
+                            .addComponent(resultadoDelete))
                         .addGap(18, 18, 18)
                         .addComponent(Elim_mion)
                         .addGap(12, 12, 12)
-                        .addComponent(jLabel16)
+                        .addComponent(select)
                         .addGap(18, 18, 18)
-                        .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(comboAct, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(28, 28, 28)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel17)
-                            .addComponent(jLabel18))
+                            .addComponent(actTon)
+                            .addComponent(ActDest))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(ct1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(envio1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(13, 13, 13)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel19)
-                            .addComponent(jLabel20))
+                            .addComponent(ActEstEnvio)
+                            .addComponent(ActID))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(Actuali_lot, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -720,7 +725,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
                         .addGap(27, 27, 27)
                         .addComponent(Actuali_mon, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel13))
+                        .addComponent(resultAct))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 567, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(53, Short.MAX_VALUE))
         );
@@ -749,39 +754,40 @@ public class InterfazFrutas extends javax.swing.JFrame {
 
     private void Regis_fruitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Regis_fruitActionPerformed
        
-    try {
-        String nom = nombre.getText().trim();
-        if (nom.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Ingresa el nombre de la fruta.");
-            return;
-        }
-
-        double kil = Double.parseDouble(kilos.getText().trim());
-        String categoria = combocat.getSelectedItem().toString();
-        int idBodega = controller.idBodega(cbBodega.getSelectedItem().toString());
-
-        if (categoria.equals("Embalada")) {
-            if (kil < 10 || kil > 25) {
-                JOptionPane.showMessageDialog(this, "Cada caja debe tener entre 10 y 25 kilos.");
+        try {
+            String nom = nombre.getText().trim();
+            if (nom.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Ingresa el nombre de la fruta.");
                 return;
             }
 
-            double valCaja = Double.parseDouble(Valor_caj.getText().trim());
-            int cantCajas = Integer.parseInt(Ccaja.getText().trim());
+            double kil = Double.parseDouble(kilos.getText().trim());
+            String categoria = combocat.getSelectedItem().toString();
+            int idBodega = controller.idBodega(cbBodega.getSelectedItem().toString());
 
-            
-            controller.guardarLoteEmbalada(nom, kil, valCaja, cantCajas, valCaja, idBodega);
-        } else {
-            if (kil < 1 || kil > 5) {
-                JOptionPane.showMessageDialog(this, "La fruta fresca debe tener entre 1 y 5 kilos.");
-                return;
+            if (categoria.equals("Embalada")) {
+                if (kil < 10 || kil > 25) {
+                    JOptionPane.showMessageDialog(null, "Cada caja debe tener entre 10 y 25 kilos.");
+                    return;
+                }
+
+                double valCaja = Double.parseDouble(Valor_caj.getText().trim());
+                int cantCajas = Integer.parseInt(Ccaja.getText().trim());
+
+
+                controller.guardarLoteEmbalada(nom, kil, valCaja, cantCajas, valCaja, idBodega);
+                
+            } else {
+                if (kil < 1 || kil > 5) {
+                    JOptionPane.showMessageDialog(null, "La fruta fresca debe tener entre 1 y 5 kilos.");
+                    return;
+                }
+
+                double prec = Double.parseDouble(precio.getText().trim());
+                boolean podrida = frutapodrida.isSelected();
+
+                controller.guardarLoteFresca(nom, kil, prec, podrida, idBodega);
             }
-
-            double prec = Double.parseDouble(precio.getText().trim());
-            boolean podrida = frutapodrida.isSelected();
-
-            controller.guardarLoteFresca(nom, kil, prec, podrida, idBodega);
-}
 
             cargarTabla();
             nombre.setText("");
@@ -791,15 +797,15 @@ public class InterfazFrutas extends javax.swing.JFrame {
             Ccaja.setText("");
             frutapodrida.setSelected(false);
 
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Revisa que los números estén bien escritos.");
+        } catch(NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "Revisa que los números estén bien escritos.");
         }
     }//GEN-LAST:event_Regis_fruitActionPerformed
 
     private void Elim_fruitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Elim_fruitActionPerformed
         try {
             if (idlote.getText().trim().isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Ingresa el ID del lote a eliminar.");
+                JOptionPane.showMessageDialog(null, "Ingresa el ID del lote a eliminar.");
                 return;
             }
 
@@ -810,8 +816,8 @@ public class InterfazFrutas extends javax.swing.JFrame {
             idlote.setText("");
            
 
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+        } catch(Exception e) {
+            JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
         }
     }//GEN-LAST:event_Elim_fruitActionPerformed
 
@@ -824,9 +830,9 @@ public class InterfazFrutas extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_Busc_camActionPerformed
 
-    private void jComboBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox2ActionPerformed
+    private void comboActActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboActActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox2ActionPerformed
+    }//GEN-LAST:event_comboActActionPerformed
 
     private void Actuali_lotActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Actuali_lotActionPerformed
         // TODO add your handling code here:
@@ -844,26 +850,35 @@ public class InterfazFrutas extends javax.swing.JFrame {
             String dest = envio.getText().trim();
 
             if (pat.isEmpty() || capTexto.isEmpty() || dest.isEmpty()) {
-                javax.swing.JOptionPane.showMessageDialog(this, "No puede haber campos vacios.");
+                JOptionPane.showMessageDialog(null, "No puede haber campos vacios.");
                 return;
             }
 
             if (Regis_lot.getSelectedItem() == null) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Debe existir al menos un lote registrado.");
+                JOptionPane.showMessageDialog(null, "Debe existir al menos un lote registrado.");
                 return;
             }
 
             double cap = Double.parseDouble(capTexto);
+            
             if (cap <= 0) {
-                javax.swing.JOptionPane.showMessageDialog(this, "La capacidad debe ser mayor a 0.");
+                JOptionPane.showMessageDialog(null, "La capacidad debe ser mayor a 0.");
                 return;
             }
 
             String est = "Pendiente";
-            int idLote = Integer.parseInt(Regis_lot.getSelectedItem().toString().split(" - ")[0]);
+            String elegido = Regis_lot.getSelectedItem().toString();
+            int idLote = 0;
+
+            for (LoteFruta lote : loteCtrl.listarLotes()) {
+                String texto = lote.getTipo_fruta() + " (lote " + lote.getId_lote() + ")";
+                if (texto.equals(elegido)) {
+                    idLote = lote.getId_lote();
+                }
+            }
 
             camionCtrl.guardarCamion(pat, cap, dest, est, idLote);
-            jLabel21.setText("Resultado: Camión registrado correctamente.");
+            resultadoR.setText("Resultado: Camión registrado correctamente."); 
 
             patente.setText("");
             ct.setText("");
@@ -871,8 +886,8 @@ public class InterfazFrutas extends javax.swing.JFrame {
 
             refrescarVistaCamiones();
 
-        }catch (NumberFormatException e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "La capacidad debe ser un número válido.");
+        } catch(NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "La capacidad debe ser un número válido.");
         }
     }//GEN-LAST:event_Regis_camionActionPerformed
 
@@ -881,7 +896,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
         if (Busc_cam.getSelectedItem() != null) {
             String placa = Busc_cam.getSelectedItem().toString();
             cargarTablaCamiones(placa);
-            jLabel23.setText("Resultado: Filtrando por " + placa);
+            resultadoB.setText("Resultado: Filtrando por " + placa); 
         }
     }//GEN-LAST:event_Bus_mionActionPerformed
 
@@ -890,35 +905,56 @@ public class InterfazFrutas extends javax.swing.JFrame {
         try {
             int idEliminar = Integer.parseInt(idcamion.getText().trim());
             camionCtrl.eliminarCamion(idEliminar);
-            jLabel22.setText("Resultado: Camión actualizado correctamente.");
+            resultadoDelete.setText("Resultado: Camión actualizado correctamente."); 
             idcamion.setText("");
             refrescarVistaCamiones();
-        } catch (NumberFormatException e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Ingrese un ID numérico válido para eliminar.");
+            
+        } catch(NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Ingrese un ID numérico válido para eliminar.");
         }
     }//GEN-LAST:event_Elim_mionActionPerformed
 
     private void Actuali_monActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Actuali_monActionPerformed
         // TODO add your handling code here:
         try {
-            if (jComboBox2.getSelectedItem() == null || Actuali_lot.getSelectedItem() == null) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Seleccione un camión y un lote válidos.");
+            if (comboAct.getSelectedItem() == null || Actuali_lot.getSelectedItem() == null) { 
+                JOptionPane.showMessageDialog(null, "Seleccione un camión y un lote válidos.");
                 return;
             }
-            String seleccionCamion = jComboBox2.getSelectedItem().toString();
-            int idCam = Integer.parseInt(seleccionCamion.split(" - ")[0]);
-            String pat = seleccionCamion.split(" - ")[1];
+
+            String elegidoCamion = comboAct.getSelectedItem().toString(); 
+            int idCam = 0;
+            String pat = "";
+
+            for (model.Camion c : camionCtrl.listarCamiones()) {
+                String texto = c.getPatente() + " (camión " + c.getId_camion() + ")";
+                if (texto.equals(elegidoCamion)) {
+                    idCam = c.getId_camion();
+                    pat = c.getPatente();
+                }
+            }
 
             double nuevaCap = Double.parseDouble(ct1.getText());
             String nuevoDest = envio1.getText();
             String nuevoEst = Actu_estatus.getSelectedItem().toString();
-            int nuevoIdLote = Integer.parseInt(Actuali_lot.getSelectedItem().toString().split(" - ")[0]);
+
+
+            String elegidoLote = Actuali_lot.getSelectedItem().toString();
+            int nuevoIdLote = 0;
+
+            for (LoteFruta lote : loteCtrl.listarLotes()) {
+                String texto = lote.getTipo_fruta() + " (lote " + lote.getId_lote() + ")";
+                if (texto.equals(elegidoLote)) {
+                    nuevoIdLote = lote.getId_lote();
+                }
+            }
 
             camionCtrl.actualizarCamion(idCam, pat, nuevaCap, nuevoDest, nuevoEst, nuevoIdLote);
-            jLabel13.setText("Resultado: Camión actualizado correctamente.");
+            resultAct.setText("Resultado: Camión actualizado correctamente."); 
             refrescarVistaCamiones();
-        } catch (NumberFormatException e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "La nueva capacidad debe ser un número válido.");
+
+        } catch(NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "La nueva capacidad debe ser un número válido.");
         }
     }//GEN-LAST:event_Actuali_monActionPerformed
 
@@ -926,18 +962,17 @@ public class InterfazFrutas extends javax.swing.JFrame {
     private void Buscar_frutaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Buscar_frutaActionPerformed
        String id = buscaFruta.getText();
 
-    if (id.isEmpty()) {
-         Result_bus.setText("Error!! Escriba un ID");
-    return;
-}
+        if (id.isEmpty()) {
+             Result_bus.setText("Error!! Escriba un ID");
+             return;
+        }
 
-    Result_bus.setText(controller.buscarLote(Integer.parseInt(id)));
-
+        Result_bus.setText(controller.buscarLote(Integer.parseInt(id)));
     }//GEN-LAST:event_Buscar_frutaActionPerformed
 
     private void combocatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_combocatActionPerformed
         String categoria = combocat.getSelectedItem().toString();
-        boolean esEmbalada = categoria.equalsIgnoreCase("Embalada");
+        boolean esEmbalada = categoria.equals("Embalada");
 
         Ccaja.setVisible(esEmbalada);
         Valor_caj.setVisible(esEmbalada);
@@ -948,7 +983,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
        
         frutapodrida.setVisible(!esEmbalada);
 
-        // Limpiar lo que se oculta
+        
         if (esEmbalada) {
             frutapodrida.setSelected(false);
         } else {
@@ -958,33 +993,57 @@ public class InterfazFrutas extends javax.swing.JFrame {
          mostrarCajas();
     }//GEN-LAST:event_combocatActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void ActualizaFrutaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ActualizaFrutaActionPerformed
         // TODO add your handling code here:
         
-        // termina la edición de la celda
-        if (tabla_frutas.isEditing()) {
-            tabla_frutas.getCellEditor().stopCellEditing();
+        try {
+            int i = tabla_frutas.getSelectedRow();
+
+            if (i == -1) {
+                JOptionPane.showMessageDialog(null, "Selecciona una fruta de la tabla");
+                return;
+            }
+
+            int id = Integer.parseInt(tabla_frutas.getValueAt(i, 0).toString());
+            String nom = nombre.getText().trim();
+            
+            if (nom.isEmpty()) {
+                nom = tabla_frutas.getValueAt(i, 1).toString();
+            }
+
+            String kilo = kilos.getText().trim();
+            if (kilo.isEmpty()) {
+                kilo = tabla_frutas.getValueAt(i, 2).toString();
+            }
+
+            String pre = precio.getText().trim();
+            if (pre.isEmpty()) {
+                pre = tabla_frutas.getValueAt(i, 3).toString();
+            }
+
+            double k = Double.parseDouble(kilo);
+            double prec = Double.parseDouble(pre);
+
+            if (k <= 0 || prec <= 0) {
+                JOptionPane.showMessageDialog(null, "Kilos y precio deben ser mayores a 0");
+                return;
+            }
+
+            int bodega = controller.idBodega(tabla_frutas.getValueAt(i, 6).toString());
+            boolean podrida = frutapodrida.isSelected();
+
+            controller.actualizarLoteFresca(id, nom, k, prec, podrida, bodega);
+            cargarTabla();
+
+            nombre.setText("");
+            kilos.setText("");
+            precio.setText("");
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "Kilos y precio deben ser números válidos");
         }
 
-        int i = tabla_frutas.getSelectedRow();
-
-        if (i == -1) {
-            JOptionPane.showMessageDialog(null, "Selecciona una fruta de la tabla");
-            return;
-        }
-
-        // lee los datos de la fila
-        int id = Integer.parseInt(tabla_frutas.getValueAt(i, 0).toString());
-        String nom = tabla_frutas.getValueAt(i, 1).toString();
-        double k = Double.parseDouble(tabla_frutas.getValueAt(i, 2).toString());
-        double prec = Double.parseDouble(tabla_frutas.getValueAt(i, 3).toString());
-        int bodega = controller.idBodega(tabla_frutas.getValueAt(i, 6).toString());
-
-        boolean podrida = frutapodrida.isSelected();
-
-        controller.actualizarLoteFresca(id, nom, k, prec, podrida, bodega);
-        cargarTabla();
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_ActualizaFrutaActionPerformed
 
     private void frutapodridaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_frutapodridaActionPerformed
         // TODO add your handling code here:
@@ -1001,7 +1060,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
         // TODO add your handling code here:
         int fila = tabla_bodega.getSelectedRow();
         if (fila == -1) {
-            JOptionPane.showMessageDialog(this, "Selecciona una bodega de la tabla.");
+            JOptionPane.showMessageDialog(null, "Selecciona una bodega de la tabla.");
             return;
         }
 
@@ -1015,7 +1074,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
         // TODO add your handling code here:
         int fila = tabla_bodega.getSelectedRow();
         if (fila == -1) {
-            JOptionPane.showMessageDialog(this, "Selecciona una bodega de la tabla.");
+            JOptionPane.showMessageDialog(null, "Selecciona una bodega de la tabla.");
             return;
         }
 
@@ -1057,6 +1116,11 @@ public class InterfazFrutas extends javax.swing.JFrame {
     private void nombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nombreActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_nombreActionPerformed
+
+    private void tabla_frutasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabla_frutasMouseClicked
+        // TODO add your handling code here:
+        
+    }//GEN-LAST:event_tabla_frutasMouseClicked
 
     /**
      * @param args the command line arguments
@@ -1102,6 +1166,7 @@ public class InterfazFrutas extends javax.swing.JFrame {
            cargarBodega();
            cargarComboLotes();
            cargarTablaResumen();
+           
     }
 
     private void cargarBodega() {
@@ -1207,15 +1272,21 @@ public class InterfazFrutas extends javax.swing.JFrame {
     
    
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel ActDest;
+    private javax.swing.JLabel ActEstEnvio;
+    private javax.swing.JLabel ActID;
     private javax.swing.JComboBox<String> Actu_estatus;
     private javax.swing.JButton Actuali_bog;
     private javax.swing.JComboBox<String> Actuali_lot;
     private javax.swing.JButton Actuali_mon;
+    private javax.swing.JButton ActualizaFruta;
     private javax.swing.JButton Bus_mion;
     private javax.swing.JButton Busc_bog;
     private javax.swing.JComboBox<String> Busc_cam;
+    private javax.swing.JLabel BuscaCamion;
     private javax.swing.JButton Buscar_fruta;
     private javax.swing.JLabel CantC;
+    private javax.swing.JLabel CapacidadTon;
     private javax.swing.JTextField Ccaja;
     private javax.swing.JButton Elim_bog;
     private javax.swing.JButton Elim_fruit;
@@ -1228,45 +1299,27 @@ public class InterfazFrutas extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> Regis_lot;
     private javax.swing.JLabel Result_bus;
     private javax.swing.JTextField Valor_caj;
+    private javax.swing.JLabel actTon;
+    private javax.swing.JLabel buscaBodega;
     private javax.swing.JTextField buscaFruta;
+    private javax.swing.JLabel buscaloteid;
+    private javax.swing.JLabel categoriaF;
     private javax.swing.JComboBox<String> cbBodega;
     private javax.swing.JComboBox<String> cbSalida;
+    private javax.swing.JComboBox<String> comboAct;
     private javax.swing.JComboBox<String> combo_bodega;
     private javax.swing.JComboBox<String> combocat;
     private javax.swing.JTextField ct;
     private javax.swing.JTextField ct1;
+    private javax.swing.JLabel deleteC;
+    private javax.swing.JLabel deleteF;
+    private javax.swing.JLabel destinoC;
     private javax.swing.JTextField envio;
     private javax.swing.JTextField envio1;
     private javax.swing.JRadioButton frutapodrida;
     private javax.swing.JTextField idcamion;
     private javax.swing.JTextField idlote;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
-    private javax.swing.JLabel jLabel17;
-    private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel20;
-    private javax.swing.JLabel jLabel21;
-    private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel23;
-    private javax.swing.JLabel jLabel24;
-    private javax.swing.JLabel jLabel25;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -1275,10 +1328,22 @@ public class InterfazFrutas extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JTabbedPane jTabbedPane1;
+    private javax.swing.JLabel kilo;
     private javax.swing.JTextField kilos;
+    private javax.swing.JLabel labelidLote;
+    private javax.swing.JLabel nomBodega;
     private javax.swing.JTextField nombre;
+    private javax.swing.JLabel nombreBod;
+    private javax.swing.JLabel nombreF;
     private javax.swing.JTextField patente;
+    private javax.swing.JLabel patenteC;
     private javax.swing.JTextField precio;
+    private javax.swing.JLabel resultAct;
+    private javax.swing.JLabel resultadoB;
+    private javax.swing.JLabel resultadoDelete;
+    private javax.swing.JLabel resultadoR;
+    private javax.swing.JLabel salidaC;
+    private javax.swing.JLabel select;
     private javax.swing.JTable tabla_bodega;
     private javax.swing.JTable tabla_camion;
     private javax.swing.JTable tabla_frutas;

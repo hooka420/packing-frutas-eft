@@ -17,6 +17,7 @@ public class LoteFrutaController {
 
     LoteFrutaDAOMySQL loteDAO = new LoteFrutaDAOMySQL();
     BodegaDAOMySQL bodegaDAO = new BodegaDAOMySQL();
+    
     public void guardarLoteFresca(String tipoFruta, double kilos, double precio, boolean podrida, int idBodega) {
         try {
             if (tipoFruta == null || tipoFruta.trim().isEmpty()) {
@@ -33,6 +34,7 @@ public class LoteFrutaController {
                 loteDAO.insertar(f);
                 JOptionPane.showMessageDialog(null, "Lote de fruta fresca guardado.");
             }
+            
         } catch (PersistenciaException e) {
             JOptionPane.showMessageDialog(null, "Error al guardar lote: " + e.getMessage());
         }
@@ -53,7 +55,8 @@ public class LoteFrutaController {
                 loteDAO.insertar(e);
                 JOptionPane.showMessageDialog(null, "Lote de fruta embalada guardado.");
             }
-        } catch (PersistenciaException e) {
+            
+        } catch(PersistenciaException e) {
             JOptionPane.showMessageDialog(null, "Error al guardar lote: " + e.getMessage());
         }
     }
@@ -66,7 +69,7 @@ public class LoteFrutaController {
                 loteDAO.eliminar(idLote);
                 JOptionPane.showMessageDialog(null, "Lote eliminado.");
             }
-        } catch (PersistenciaException e) {
+        } catch(PersistenciaException e) {
             JOptionPane.showMessageDialog(null, "Error al eliminar lote: " + e.getMessage());
         }
     }
@@ -74,7 +77,7 @@ public class LoteFrutaController {
     public ArrayList<LoteFruta> listarLotes() {
         try {
             return loteDAO.listar();
-        } catch (PersistenciaException e) {
+        } catch(PersistenciaException e) {
             JOptionPane.showMessageDialog(null, "Error al listar lotes: " + e.getMessage());
             return new ArrayList<>();
         }
@@ -93,7 +96,8 @@ public class LoteFrutaController {
             f.setId_bodegas(idBodega);
             loteDAO.actualizar(f);
             JOptionPane.showMessageDialog(null, "Lote actualizado.");
-        } catch (PersistenciaException e) {
+            
+        } catch(PersistenciaException e) {
             JOptionPane.showMessageDialog(null, "Error al actualizar: " + e.getMessage());
         }
 
@@ -115,22 +119,25 @@ public class LoteFrutaController {
                 loteDAO.actualizar(e);
                 JOptionPane.showMessageDialog(null, "Lote de fruta embalada actualizado.");
             }
-        } catch (PersistenciaException ex) {
+            
+        } catch(PersistenciaException ex) {
             JOptionPane.showMessageDialog(null, "Error al actualizar: " + ex.getMessage());
         }
     }
+    
+    
     public String buscarLote(int id) {
         try {
             return loteDAO.buscarPorId(id);
-        }catch (PersistenciaException e) {
+        }catch(PersistenciaException e) {
             return e.getMessage();
-            }
+        }
     }
     
     public String nombreBodega(int id) {
         try {
             return bodegaDAO.nombreBodega(id);
-        } catch (PersistenciaException e) {
+        } catch(PersistenciaException e) {
             return "Error";
         }
     }
@@ -138,7 +145,7 @@ public class LoteFrutaController {
     public int idBodega(String nombre) {
         try {
             return bodegaDAO.idBodega(nombre);
-        } catch (PersistenciaException e) {
+        } catch(PersistenciaException e) {
             JOptionPane.showMessageDialog(null, "Error al buscar bodega: " + e.getMessage());
             return 0;
         }
@@ -147,7 +154,7 @@ public class LoteFrutaController {
     public ArrayList<String> nombresBodegas() {
         try {
             return bodegaDAO.nombresBodegas();
-        } catch (PersistenciaException e) {
+        } catch(PersistenciaException e) {
             JOptionPane.showMessageDialog(null, "Error al listar bodegas: " + e.getMessage());
             return new ArrayList<>();
         }

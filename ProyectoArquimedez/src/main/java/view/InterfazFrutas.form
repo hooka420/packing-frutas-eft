@@ -69,11 +69,11 @@
                                       <Component id="Actuali_bog" alignment="0" max="32767" attributes="0"/>
                                       <Component id="Elim_bog" alignment="0" max="32767" attributes="0"/>
                                   </Group>
-                                  <Component id="jLabel4" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="nomBodega" alignment="0" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="49" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jLabel8" min="-2" max="-2" attributes="0"/>
+                                  <Component id="buscaBodega" min="-2" max="-2" attributes="0"/>
                                   <Component id="jScrollPane4" min="-2" pref="470" max="-2" attributes="0"/>
                                   <Group type="102" attributes="0">
                                       <Component id="combo_bodega" min="-2" pref="119" max="-2" attributes="0"/>
@@ -93,12 +93,12 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
                               <EmptySpace min="-2" pref="46" max="-2" attributes="0"/>
-                              <Component id="jLabel4" min="-2" max="-2" attributes="0"/>
+                              <Component id="nomBodega" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="1" attributes="0">
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="jLabel8" min="-2" max="-2" attributes="0"/>
+                              <Component id="buscaBodega" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
                           </Group>
                       </Group>
@@ -211,12 +211,12 @@
             </Component>
             <Component class="javax.swing.JTextField" name="Nom_bog">
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel4">
+            <Component class="javax.swing.JLabel" name="nomBodega">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Nombre de Bodega"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel8">
+            <Component class="javax.swing.JLabel" name="buscaBodega">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Buscar bodega"/>
               </Properties>
@@ -304,7 +304,7 @@
                               <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="46" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jLabel11" alignment="0" min="-2" pref="136" max="-2" attributes="0"/>
+                                  <Component id="buscaloteid" alignment="0" min="-2" pref="136" max="-2" attributes="0"/>
                                   <Group type="102" alignment="0" attributes="0">
                                       <Component id="buscaFruta" min="-2" pref="93" max="-2" attributes="0"/>
                                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -318,14 +318,14 @@
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="idlote" alignment="0" min="-2" pref="120" max="-2" attributes="0"/>
-                                  <Component id="jLabel3" alignment="0" min="-2" pref="116" max="-2" attributes="0"/>
+                                  <Component id="kilo" alignment="0" min="-2" pref="116" max="-2" attributes="0"/>
                                   <Group type="102" alignment="0" attributes="0">
-                                      <Component id="jLabel5" min="-2" pref="162" max="-2" attributes="0"/>
+                                      <Component id="categoriaF" min="-2" pref="162" max="-2" attributes="0"/>
                                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                      <Component id="jLabel24" min="-2" max="-2" attributes="0"/>
+                                      <Component id="nombreBod" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <Component id="kilos" alignment="0" min="-2" pref="120" max="-2" attributes="0"/>
-                                  <Component id="jLabel6" alignment="0" min="-2" pref="93" max="-2" attributes="0"/>
+                                  <Component id="deleteF" alignment="0" min="-2" pref="93" max="-2" attributes="0"/>
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace min="-2" pref="147" max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
@@ -340,7 +340,7 @@
                                   <Group type="102" alignment="0" attributes="0">
                                       <Group type="103" groupAlignment="1" attributes="0">
                                           <Component id="nombre" min="-2" pref="120" max="-2" attributes="0"/>
-                                          <Component id="jLabel2" min="-2" pref="120" max="-2" attributes="0"/>
+                                          <Component id="nombreF" min="-2" pref="120" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace type="separate" max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
@@ -350,7 +350,7 @@
                                                   <Component id="precio" min="-2" pref="120" max="-2" attributes="0"/>
                                                   <Group type="102" alignment="0" attributes="0">
                                                       <EmptySpace min="-2" pref="107" max="-2" attributes="0"/>
-                                                      <Component id="jButton1" min="-2" pref="152" max="-2" attributes="0"/>
+                                                      <Component id="ActualizaFruta" min="-2" pref="152" max="-2" attributes="0"/>
                                                   </Group>
                                               </Group>
                                               <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
@@ -375,13 +375,13 @@
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="jLabel5" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="jLabel24" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="categoriaF" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="nombreBod" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="jLabel1" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="jLabel11" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="buscaloteid" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="combocat" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="cbBodega" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
@@ -390,7 +390,7 @@
                               <EmptySpace max="32767" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
                                   <Component id="Pre" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="jLabel2" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="nombreF" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
@@ -409,7 +409,7 @@
                                   <Component id="precio" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="38" max="-2" attributes="0"/>
-                              <Component id="jLabel3" min="-2" max="-2" attributes="0"/>
+                              <Component id="kilo" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
                               <Component id="kilos" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="51" max="-2" attributes="0"/>
@@ -427,13 +427,13 @@
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Component id="Regis_fruit" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="94" max="-2" attributes="0"/>
-                              <Component id="jLabel6" min="-2" max="-2" attributes="0"/>
+                              <Component id="deleteF" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Component id="idlote" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
                                   <Component id="Elim_fruit" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="jButton1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="ActualizaFruta" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                           <Component id="jScrollPane3" min="-2" pref="579" max="-2" attributes="0"/>
@@ -444,12 +444,12 @@
             </DimensionLayout>
           </Layout>
           <SubComponents>
-            <Component class="javax.swing.JLabel" name="jLabel2">
+            <Component class="javax.swing.JLabel" name="nombreF">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Nombre Fruta"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel3">
+            <Component class="javax.swing.JLabel" name="kilo">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Kilos"/>
               </Properties>
@@ -471,7 +471,7 @@
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="kilosActionPerformed"/>
               </Events>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel6">
+            <Component class="javax.swing.JLabel" name="deleteF">
               <Properties>
                 <Property name="text" type="java.lang.String" value="ID Lote a eliminar"/>
               </Properties>
@@ -565,10 +565,13 @@
                       <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
                     </Property>
                   </Properties>
+                  <Events>
+                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tabla_frutasMouseClicked"/>
+                  </Events>
                 </Component>
               </SubComponents>
             </Container>
-            <Component class="javax.swing.JLabel" name="jLabel5">
+            <Component class="javax.swing.JLabel" name="categoriaF">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Categoria Fruta"/>
               </Properties>
@@ -599,7 +602,7 @@
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel1">
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel11">
+            <Component class="javax.swing.JLabel" name="buscaloteid">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Buscar lote por id"/>
               </Properties>
@@ -625,15 +628,15 @@
             </Component>
             <Component class="javax.swing.JTextField" name="buscaFruta">
             </Component>
-            <Component class="javax.swing.JButton" name="jButton1">
+            <Component class="javax.swing.JButton" name="ActualizaFruta">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Actualizar Fruta "/>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton1ActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ActualizaFrutaActionPerformed"/>
               </Events>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel24">
+            <Component class="javax.swing.JLabel" name="nombreBod">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Nombre Bodega"/>
               </Properties>
@@ -668,9 +671,9 @@
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" attributes="0">
-                                      <Component id="jLabel7" min="-2" pref="110" max="-2" attributes="0"/>
+                                      <Component id="patenteC" min="-2" pref="110" max="-2" attributes="0"/>
                                       <EmptySpace type="separate" max="-2" attributes="0"/>
-                                      <Component id="jLabel9" min="-2" max="-2" attributes="0"/>
+                                      <Component id="CapacidadTon" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" attributes="0">
                                       <Component id="patente" min="-2" pref="110" max="-2" attributes="0"/>
@@ -681,26 +684,26 @@
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="envio" min="-2" pref="107" max="-2" attributes="0"/>
-                                  <Component id="jLabel10" min="-2" pref="78" max="-2" attributes="0"/>
+                                  <Component id="destinoC" min="-2" pref="78" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                           <Group type="102" attributes="0">
-                              <Component id="jLabel25" min="-2" pref="86" max="-2" attributes="0"/>
+                              <Component id="salidaC" min="-2" pref="86" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="65" max="-2" attributes="0"/>
-                              <Component id="jLabel14" min="-2" max="-2" attributes="0"/>
+                              <Component id="labelidLote" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" attributes="0">
                               <Component id="Regis_camion" min="-2" pref="134" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="jLabel21" min="-2" max="-2" attributes="0"/>
+                              <Component id="resultadoR" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" attributes="0">
                               <Component id="cbSalida" min="-2" pref="134" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Component id="Regis_lot" min="-2" pref="110" max="-2" attributes="0"/>
                           </Group>
-                          <Component id="jLabel16" min="-2" max="-2" attributes="0"/>
-                          <Component id="jComboBox2" min="-2" pref="127" max="-2" attributes="0"/>
+                          <Component id="select" min="-2" max="-2" attributes="0"/>
+                          <Component id="comboAct" min="-2" pref="127" max="-2" attributes="0"/>
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                   <Group type="102" attributes="0">
@@ -711,9 +714,9 @@
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                               <Component id="ct1" alignment="0" max="32767" attributes="0"/>
-                                              <Component id="jLabel19" alignment="0" pref="181" max="32767" attributes="0"/>
+                                              <Component id="ActEstEnvio" alignment="0" pref="181" max="32767" attributes="0"/>
                                           </Group>
-                                          <Component id="jLabel17" alignment="0" min="-2" max="-2" attributes="0"/>
+                                          <Component id="actTon" alignment="0" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
                                   </Group>
@@ -721,19 +724,19 @@
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                   <Component id="envio1" max="32767" attributes="0"/>
                                   <Component id="Actuali_lot" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="jLabel18" alignment="0" pref="102" max="32767" attributes="0"/>
-                                  <Component id="jLabel20" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="ActDest" alignment="0" pref="102" max="32767" attributes="0"/>
+                                  <Component id="ActID" alignment="0" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                           <Component id="Actuali_mon" min="-2" pref="139" max="-2" attributes="0"/>
-                          <Component id="jLabel13" min="-2" pref="322" max="-2" attributes="0"/>
+                          <Component id="resultAct" min="-2" pref="322" max="-2" attributes="0"/>
                           <Component id="Elim_mion" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Group type="102" alignment="0" attributes="0">
                               <Component id="idcamion" min="-2" pref="134" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="jLabel22" min="-2" max="-2" attributes="0"/>
+                              <Component id="resultadoDelete" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <Component id="jLabel12" alignment="0" min="-2" pref="134" max="-2" attributes="0"/>
+                          <Component id="deleteC" alignment="0" min="-2" pref="134" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="143" max="32767" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
@@ -742,8 +745,8 @@
                               <EmptySpace min="-2" pref="44" max="-2" attributes="0"/>
                               <Component id="Bus_mion" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <Component id="jLabel15" min="-2" max="-2" attributes="0"/>
-                          <Component id="jLabel23" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="BuscaCamion" min="-2" max="-2" attributes="0"/>
+                          <Component id="resultadoB" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="jScrollPane1" min="-2" pref="814" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="32767" attributes="0"/>
@@ -755,10 +758,10 @@
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace min="-2" pref="39" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="jLabel7" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="jLabel9" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="jLabel10" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="jLabel15" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="patenteC" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="CapacidadTon" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="destinoC" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="BuscaCamion" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
@@ -769,13 +772,13 @@
                           <Component id="Bus_mion" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                      <Component id="jLabel23" min="-2" max="-2" attributes="0"/>
+                      <Component id="resultadoB" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="jLabel25" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="jLabel14" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="salidaC" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="labelidLote" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
@@ -785,25 +788,25 @@
                               <EmptySpace min="-2" pref="53" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
                                   <Component id="Regis_camion" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="jLabel21" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="resultadoR" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="57" max="-2" attributes="0"/>
-                              <Component id="jLabel12" min="-2" max="-2" attributes="0"/>
+                              <Component id="deleteC" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
                                   <Component id="idcamion" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="jLabel22" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="resultadoDelete" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Component id="Elim_mion" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
-                              <Component id="jLabel16" min="-2" max="-2" attributes="0"/>
+                              <Component id="select" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="jComboBox2" min="-2" max="-2" attributes="0"/>
+                              <Component id="comboAct" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="jLabel17" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="jLabel18" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="actTon" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="ActDest" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
@@ -812,8 +815,8 @@
                               </Group>
                               <EmptySpace min="-2" pref="13" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="jLabel19" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="jLabel20" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="ActEstEnvio" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="ActID" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
@@ -823,7 +826,7 @@
                               <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
                               <Component id="Actuali_mon" min="-2" pref="34" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="jLabel13" min="-2" max="-2" attributes="0"/>
+                              <Component id="resultAct" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <Component id="jScrollPane1" min="-2" pref="567" max="-2" attributes="0"/>
                       </Group>
@@ -899,17 +902,17 @@
                 </Component>
               </SubComponents>
             </Container>
-            <Component class="javax.swing.JLabel" name="jLabel7">
+            <Component class="javax.swing.JLabel" name="patenteC">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Patente"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel9">
+            <Component class="javax.swing.JLabel" name="CapacidadTon">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Capacidad Toneladas"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel10">
+            <Component class="javax.swing.JLabel" name="destinoC">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Destino"/>
               </Properties>
@@ -920,14 +923,14 @@
             </Component>
             <Component class="javax.swing.JTextField" name="envio">
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel12">
+            <Component class="javax.swing.JLabel" name="deleteC">
               <Properties>
                 <Property name="text" type="java.lang.String" value="ID Camion para eliminar"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="idcamion">
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel13">
+            <Component class="javax.swing.JLabel" name="resultAct">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Resultado:"/>
               </Properties>
@@ -982,12 +985,12 @@
                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
               </AuxValues>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel14">
+            <Component class="javax.swing.JLabel" name="labelidLote">
               <Properties>
                 <Property name="text" type="java.lang.String" value="ID lote"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JComboBox" name="jComboBox2">
+            <Component class="javax.swing.JComboBox" name="comboAct">
               <Properties>
                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                   <StringArray count="4">
@@ -999,7 +1002,7 @@
                 </Property>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jComboBox2ActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="comboActActionPerformed"/>
               </Events>
               <AuxValues>
                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
@@ -1023,27 +1026,27 @@
                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
               </AuxValues>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel15">
+            <Component class="javax.swing.JLabel" name="BuscaCamion">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Buscar camion por placa"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel16">
+            <Component class="javax.swing.JLabel" name="select">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Selecciona la patente del camion que desea actualizar"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel17">
+            <Component class="javax.swing.JLabel" name="actTon">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Actualizar Capacidad de toneladas"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel18">
+            <Component class="javax.swing.JLabel" name="ActDest">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Actualizar Destino"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel19">
+            <Component class="javax.swing.JLabel" name="ActEstEnvio">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Actualizar Estado Envio"/>
               </Properties>
@@ -1066,7 +1069,7 @@
                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
               </AuxValues>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel20">
+            <Component class="javax.swing.JLabel" name="ActID">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Actualizar ID lote"/>
               </Properties>
@@ -1093,22 +1096,22 @@
                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
               </AuxValues>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel21">
+            <Component class="javax.swing.JLabel" name="resultadoR">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Resultado:"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel22">
+            <Component class="javax.swing.JLabel" name="resultadoDelete">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Resultado"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel23">
+            <Component class="javax.swing.JLabel" name="resultadoB">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Resultado"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="jLabel25">
+            <Component class="javax.swing.JLabel" name="salidaC">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Salida"/>
               </Properties>

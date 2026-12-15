@@ -24,14 +24,11 @@ public class Conexion {
         try {
             con = DriverManager.getConnection(URL, USER, PASSWORD);
             System.out.println("Conexión exitosa a MySQL.");
-        } catch (SQLException e) {
+        } catch(SQLException e) {
             System.err.println("Error al conectar: " + e.getMessage());
         }
         return con;
-    }
-    
-  
-    
+    } 
 }
 
    
